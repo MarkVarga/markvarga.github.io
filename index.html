@@ -1,381 +1,677 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="dark">
   <head>
-    <title>Mark Varga | Front-End Developer</title>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mark Levente Varga — Senior Software Engineer</title>
     <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, user-scalable=no"
+      name="description"
+      content="Senior Software Engineer with 6+ years of experience in React, TypeScript, Node.js, C#/.NET, Playwright test automation, and AI-native agentic workflows."
     />
-    <link rel="stylesheet" href="assets/css/main.css" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Mark Levente Varga — Senior Software Engineer" />
+    <meta
+      property="og:description"
+      content="AI-Native Software Engineer · Full Stack (React, TypeScript, Node.js, C#/.NET) · Quality & Test Automation."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://markvarga.github.io/" />
+    <meta property="og:image" content="https://markvarga.github.io/images/mv.jpg" />
+
+    <!-- Inline SVG Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F1F28'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-weight='700' font-size='26' fill='%237E9CD8'%3EMV%3C/text%3E%3C/svg%3E"
+    />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+          } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+            document.documentElement.setAttribute("data-theme", "light");
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="is-preload">
-    <!-- Header -->
-    <section id="header">
-      <header>
-        <span class="image avatar"><img src="images/mv.jpg" alt="" /></span>
-        <h1 id="logo"><a href="#">Mark Varga</a></h1>
-        <p>
-          Front-End Developer
-        </p>
-      </header>
-      <nav id="nav">
-        <ul>
-          <li><a href="#about_me" class="active">About me</a></li>
-          <li><a href="#my_skills">My skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-      <footer>
-        <ul class="icons">
-          <li>
-            <a
-              href="https://www.linkedin.com/in/markleventevarga/"
-              class="icon brands fa-linkedin"
-              target="_blank"
-              ><span class="label">LinkedIn</span></a
-            >
-          </li>
-          <li>
-            <a
-              href="https://github.com/MarkVarga"
-              class="icon brands fa-github"
-              target="_blank"
-              ><span class="label">Github</span></a
-            >
-          </li>
-          <li>
-            <a
-              href="mailto:vargamarklevente@gmail.com"
-              class="icon solid fa-envelope"
-              target="_blank"
-              ><span class="label">Email</span></a
-            >
-          </li>
-        </ul>
-      </footer>
-    </section>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <!-- Wrapper -->
-    <div id="wrapper">
-      <!-- Main -->
-      <div id="main">
-        <!-- One -->
-        <section id="about_me">
-          <div class="image main" data-position="center">
-            <img src="images/Create.png" alt="" />
+    <!-- Navigation -->
+    <header class="site-header" id="top">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="Mark Levente Varga Home">
+          <span class="brand-mark">MV</span>
+          <span class="brand-name">Mark Levente Varga</span>
+        </a>
+
+        <nav class="nav-links" id="nav-links" aria-label="Primary">
+          <a href="#focus">Focus</a>
+          <a href="#experience">Experience</a>
+          <a href="#ai-practice">AI Practice</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label="Toggle light and dark theme"
+            title="Toggle theme"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Budapest, Hungary · EU &amp; Brazil Work Authorization</span>
+            </div>
+
+            <h1>Mark Levente Varga</h1>
+
+            <p class="hero-role">
+              Senior Software Engineer · AI-Native · Full Stack · Quality Engineering
+            </p>
+
+            <p class="hero-summary">
+              6+ years designing, modernizing, and testing enterprise web applications across
+              <strong>healthcare, insurance, aviation, digital signing, and telecom</strong>.
+              Specialized in <strong>TypeScript, React, Node.js, and C#/.NET</strong>—combining
+              deep frontend architecture, Playwright test engineering, and disciplined
+              <strong>agentic AI workflows</strong> to ship high-reliability systems faster.
+            </p>
+
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#contact">
+                Get in Touch
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://www.linkedin.com/in/markleventevarga/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                </svg>
+                LinkedIn
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/MarkVarga"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z" />
+                </svg>
+                GitHub
+              </a>
+            </div>
           </div>
-          <div class="container">
-            <header class="major">
-              <h2>About me</h2>
+
+          <div class="hero-visual">
+            <div class="avatar-frame">
+              <img
+                src="images/mv.jpg"
+                alt="Portrait of Mark Levente Varga"
+                width="220"
+                height="220"
+                loading="eager"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Impact Metrics Strip -->
+        <div class="container">
+          <div class="metrics-strip reveal">
+            <div class="metric-card">
+              <span class="metric-value">6+ yrs</span>
+              <span class="metric-label">Enterprise Software Delivery</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value">5× faster</span>
+              <span class="metric-label">Webpack → Vite 6 Builds (12.5m → 2.5m)</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value">800+</span>
+              <span class="metric-label">Class → Hooks via Agentic Workflows</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value">90+ E2E</span>
+              <span class="metric-label">Playwright Tests Built from Scratch</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Engineering Focus / Pillars -->
+      <section class="section" id="focus">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">Core Pillars</p>
+            <h2>How I Build &amp; Modernize Systems</h2>
+            <p class="section-sub">
+              I bridge product frontend engineering, backend integration, automated quality gates,
+              and structured AI workflows—owning features and migrations end to end.
+            </p>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="card reveal">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </div>
+              <h3>AI-Native Engineering</h3>
               <p>
-                The reason I love<br />
-                Front-End Development...
+                Treats AI as an engineering system rather than autocomplete: custom Claude Code
+                subagents, skills, hooks, model-tiered delegation, and mandatory type-check and test
+                verification before shipping.
               </p>
-            </header>
-            <p>
-              I always find fascinating just how much you can do in web development nowadays. Everybody has realized that online presence is key not only to companies, but also to entrepreneurs and professionals, so the quality of the website can potentially make or break the business. I am committed to creating high-quality sites and web applications and the purpose of this site is to showcase my projects. Since I am into front-end development, the majority of my work is related to this field, but you will also find a couple of simple Python projects. Hope you will like them!
+            </article>
+
+            <article class="card reveal">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                  <line x1="14" y1="4" x2="10" y2="20"></line>
+                </svg>
+              </div>
+              <h3>Full Stack &amp; Modernization</h3>
+              <p>
+                Architects type-safe React 19 + TypeScript interfaces backed by Node.js/Express and
+                C#/.NET services. Leads high-leverage migrations (Webpack → Vite, Jest → Vitest,
+                legacy desktop → web).
+              </p>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </div>
+              <h3>Quality &amp; Test Automation</h3>
+              <p>
+                Builds resilient Playwright, Cypress, and Vitest suites from scratch, eliminates
+                flakiness across UI/API/backend layers, hardens Azure DevOps CI/CD gates, and
+                designs QA-ready acceptance reports.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section class="section section-alt" id="experience">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">Career History</p>
+            <h2>Professional Experience</h2>
+            <p class="section-sub">
+              Delivering production software in regulated and mission-critical industries.
             </p>
           </div>
-        </section>
 
-        <!-- Two -->
-        <section id="my_skills">
-          <div class="container">
-            <h3>My skills</h3>
-            <p>
-              Here are some of my skills that I consider my biggest strenghts.
-            </p>
-            <ul class="feature-icons">
-              <li class="icon solid fa-code">Crazy for coding</li>
-              <li class="icon solid fa-cubes">Organized</li>
-              <li class="icon solid fa-book">Curious</li>
-              <li class="icon solid fa-exclamation">Problem solver</li>
-              <li class="icon solid fa-bolt">Work fast</li>
-              <li class="icon solid fa-users">Team player</li>
-            </ul>
+          <div class="timeline">
+            <!-- Asseco -->
+            <article class="timeline-item reveal">
+              <div class="timeline-meta">
+                <span class="timeline-dates">Mar 2026 – Present</span>
+                <span class="timeline-domain">Healthcare · eHealth</span>
+              </div>
+              <div class="timeline-card">
+                <div class="timeline-header">
+                  <div>
+                    <h3>Senior Frontend Developer</h3>
+                    <p class="company">Asseco Central Europe Magyarország Zrt.</p>
+                  </div>
+                </div>
+                <ul class="impact-list">
+                  <li>
+                    Built the frontend of an <strong>AI-powered clinical assistant</strong> in React
+                    and TypeScript, enabling retrieval, citation, and presentation of healthcare
+                    documentation from historical patient care episodes.
+                  </li>
+                  <li>
+                    Led the migration of a large React &amp; TypeScript codebase from
+                    <strong>Webpack to Vite 6</strong>—resolving MobX decorator issues,
+                    multi-instance crashes, CSS-module typings, and SPA routing—cutting production
+                    builds from <strong>12.5 to ~2.5 minutes (5× faster)</strong> and prototyping a
+                    Vite 8 (Rolldown) upgrade that halves it again.
+                  </li>
+                  <li>
+                    Converted <strong>800+ class components to function components with hooks</strong>
+                    using a customized <strong>AI Agentic Workflow</strong> with purpose-built
+                    agents and skills, preserving behavior while improving performance.
+                  </li>
+                  <li>
+                    Built a <strong>Playwright E2E automation suite</strong> from scratch (90+ tests
+                    across 35+ specs) replacing Robot Framework—roughly <strong>halving spec run
+                    times</strong> (slowest screen load 34s → 10s)—plus a tester-facing QA report
+                    with per-step notes, flakiness explanations, videos, and Excel exports.
+                  </li>
+                  <li>
+                    Migrated unit tests from <strong>Jest 28 to Vitest 4</strong>, upgraded
+                    TypeScript toward TS 7, hardened Azure DevOps CI pipelines (npm feed OAuth,
+                    heap OOM fixes, strict type-check gates), and delivered
+                    <strong>C#/.NET backend</strong> features for EESZT national eHealth workflows.
+                  </li>
+                </ul>
+                <div class="tag-row">
+                  <span>React</span><span>TypeScript</span><span>Vite 6</span><span>Playwright</span><span>Vitest</span><span>MobX</span><span>C#/.NET</span><span>Azure DevOps</span><span>Claude Code</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- TCS -->
+            <article class="timeline-item reveal">
+              <div class="timeline-meta">
+                <span class="timeline-dates">Jan 2025 – Feb 2026</span>
+                <span class="timeline-domain">Enterprise · Insurance</span>
+              </div>
+              <div class="timeline-card">
+                <div class="timeline-header">
+                  <div>
+                    <h3>Mid-level Frontend Developer</h3>
+                    <p class="company">TATA Consultancy Services Hungary</p>
+                  </div>
+                </div>
+                <ul class="impact-list">
+                  <li>
+                    Architected and developed complex, data-heavy enterprise screens and multi-step
+                    forms with <strong>React 19</strong> and <strong>TypeScript</strong>, ensuring
+                    strict type safety and smooth rendering across large datasets.
+                  </li>
+                  <li>
+                    Managed asynchronous server state, caching, and background sync with
+                    <strong>TanStack Query</strong> alongside React Context for modular shared
+                    state.
+                  </li>
+                  <li>
+                    Implemented schema-based, type-safe validation with <strong>Zod</strong> and an
+                    accessible, responsive UI component layer with <strong>Tailwind CSS</strong>.
+                  </li>
+                  <li>
+                    Partnered with UX/UI designers and backend engineers to migrate legacy desktop
+                    workflows to scalable web applications while mentoring junior developers and
+                    raising code review standards.
+                  </li>
+                </ul>
+                <div class="tag-row">
+                  <span>React 19</span><span>TypeScript</span><span>TanStack Query</span><span>Zod</span><span>Tailwind CSS</span><span>GitHub Copilot</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Nitro -->
+            <article class="timeline-item reveal">
+              <div class="timeline-meta">
+                <span class="timeline-dates">Jan 2023 – Jan 2025</span>
+                <span class="timeline-domain">SaaS · Digital Signing</span>
+              </div>
+              <div class="timeline-card">
+                <div class="timeline-header">
+                  <div>
+                    <h3>Mid-level Frontend Developer</h3>
+                    <p class="company">Nitro Software</p>
+                  </div>
+                </div>
+                <ul class="impact-list">
+                  <li>
+                    Engineered core features and UI enhancements for a web application enabling
+                    users to upload PDF documents and apply <strong>secure, certified digital
+                    signatures</strong> using React and TypeScript.
+                  </li>
+                  <li>
+                    Authored comprehensive <strong>Cypress end-to-end test suites</strong> to
+                    validate critical document-signing flows and prevent regressions across releases.
+                  </li>
+                  <li>
+                    Produced technical analysis documentation breaking down frontend architecture,
+                    edge cases, and API integration requirements, and hosted sprint demos for
+                    stakeholders.
+                  </li>
+                </ul>
+                <div class="tag-row">
+                  <span>React</span><span>TypeScript</span><span>Cypress</span><span>Technical Analysis</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Lufthansa Systems -->
+            <article class="timeline-item reveal">
+              <div class="timeline-meta">
+                <span class="timeline-dates">Mar 2022 – Jan 2023</span>
+                <span class="timeline-domain">Aviation · Operations</span>
+              </div>
+              <div class="timeline-card">
+                <div class="timeline-header">
+                  <div>
+                    <h3>Junior Frontend Developer</h3>
+                    <p class="company">Lufthansa Systems</p>
+                  </div>
+                </div>
+                <ul class="impact-list">
+                  <li>
+                    Developed and maintained <strong>cross-platform operational applications</strong>
+                    used by airline crew members with React, TypeScript, and Apache Cordova.
+                  </li>
+                  <li>
+                    Built new UI features and enhanced shared component libraries to improve
+                    usability and consistency across aviation workflow modules.
+                  </li>
+                </ul>
+                <div class="tag-row">
+                  <span>React</span><span>TypeScript</span><span>Apache Cordova</span><span>Shared UI</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Amdocs -->
+            <article class="timeline-item reveal">
+              <div class="timeline-meta">
+                <span class="timeline-dates">Jul 2021 – Mar 2022</span>
+                <span class="timeline-domain">Telecom · Enterprise</span>
+              </div>
+              <div class="timeline-card">
+                <div class="timeline-header">
+                  <div>
+                    <h3>Junior Frontend Developer</h3>
+                    <p class="company">Amdocs</p>
+                  </div>
+                </div>
+                <ul class="impact-list">
+                  <li>
+                    Built modular frontend components with <strong>React and Redux</strong> on
+                    MERN-stack internal enterprise applications for an international
+                    telecommunications client.
+                  </li>
+                  <li>
+                    Collaborated on backend and API integrations using <strong>Node.js, Express.js,
+                    and Axios</strong>, documenting REST APIs with Swagger/OpenAPI.
+                  </li>
+                  <li>
+                    Verified API endpoints with Postman and automated browser/UI workflows using
+                    <strong>Puppeteer</strong> while applying DRY and TDD practices.
+                  </li>
+                </ul>
+                <div class="tag-row">
+                  <span>React</span><span>Redux</span><span>Node.js</span><span>Express.js</span><span>Swagger/OpenAPI</span><span>Puppeteer</span>
+                </div>
+              </div>
+            </article>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- Three -->
-        <section id="projects">
-          <div class="container">
-            <h3>Web Development Projects</h3>
-            <p>
-              Check out my web development projects! Click on the picture to access the GitHub repository or the Live Demo button to see the working project.
+      <!-- AI Engineering Practice -->
+      <section class="section" id="ai-practice">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">AI Engineering Practice</p>
+            <h2>Structured Agentic Systems</h2>
+            <p class="section-sub">
+              Beyond ad-hoc prompting: repeatable agent harnesses, cost-aware model routing,
+              verification guardrails, and local retrieval prototypes.
             </p>
-            <div class="features">
-              <article>
-                <a
-                  href="https://github.com/MarkVarga/rotating_navigation"
-                  class="image"
-                  target="_blank"
-                  ><img src="images/html_css_js_thumbnail.jpeg" alt=""
-                /></a>
-                <div class="inner">
-                  <h4>Rotating Navigation</h4>
-                  <p>
-                    Rotating navigation using HTML, CSS and JavaScript. Adds a special style to the page!
-                  </p>
-                  <a
-                    href="https://markvarga.github.io/rotating_navigation/"
-                    target="_blank"
-                    ><input type="submit" class="primary" value="Live Demo"
-                  /></a>
-                </div>
-              </article>
-              <article>
-                <a
-                  href="https://github.com/MarkVarga/progress_steps"
-                  class="image"
-                  target="_blank"
-                  ><img src="images/html_css_js_thumbnail.jpeg" alt=""
-                /></a>
-                <div class="inner">
-                  <h4>JavaScript Progress Steps</h4>
-                  <p>
-                    A progress steps component using HTML, CSS and JavaScript. Great for tracking users' progress!
-                  </p>
-                  <a
-                    href="https://markvarga.github.io/progress_steps/"
-                    target="_blank"
-                    ><input type="submit" class="primary" value="Live Demo"
-                  /></a>
-                </div>
-              </article>
-              <article>
-                <a
-                  href="https://github.com/MarkVarga/expanding_cards"
-                  class="image"
-                  target="_blank"
-                  ><img src="images/html_css_js_thumbnail.jpeg" alt=""
-                /></a>
-                <div class="inner">
-                  <h4>JavaScript Expanding Cards</h4>
-                  <p>
-                    An expanding cards component using HTML, CSS and JavaScript. Great for testimonials or showcasing other features!
-                  </p>
-                  <a
-                    href="https://markvarga.github.io/expanding_cards/"
-                    target="_blank"
-                    ><input type="submit" class="primary" value="Live Demo"
-                  /></a>
-                </div>
-              </article>
-              <article>
-                <a
-                  href="https://github.com/MarkVarga/js-movie-seat-booking"
-                  class="image"
-                  target="_blank"
-                  ><img src="images/html_css_js_thumbnail.jpeg" alt=""
-                /></a>
-                <div class="inner">
-                  <h4>JavaScript Movie Seat Booking</h4>
-                  <p>
-                    A movie seat booking web app using HTML, CSS and JavaScript. You can select from different movies and seats, 
-                    your selection is stored in local storage so even when you refresh the browser, your selections will not disappear.
-                  </p>
-                  <a
-                    href="https://markvarga.github.io/js-movie-seat-booking/"
-                    target="_blank"
-                    ><input type="submit" class="primary" value="Live Demo"
-                  /></a>
-                </div>
-              </article>
-              <article>
-                <a
-                  href="https://github.com/MarkVarga/js-form-validator"
-                  class="image"
-                  target="_blank"
-                  ><img src="images/html_css_js_thumbnail.jpeg" alt=""
-                /></a>
-                <div class="inner">
-                  <h4>JavaScript Form Validator</h4>
-                  <p>
-                    A simple form with form validation using HTML, CSS and
-                    JavaScript.
-                  </p>
-                  <a
-                    href="https://markvarga.github.io/js-form-validator/"
-                    target="_blank"
-                    ><input type="submit" class="primary" value="Live Demo"
-                  /></a>
-                </div>
-              </article>
-              <article>
-                <a
-                  href="https://github.com/MarkVarga/guess-the-number-js-game"
-                  class="image"
-                  target="_blank"
-                  ><img src="images/html_css_js_thumbnail.jpeg" alt=""
-                /></a>
-                <div class="inner">
-                  <h4>JavaScript Guess The Number game</h4>
-                  <p>
-                    A number guessing game using HTML, CSS and Javascript. The
-                    objective is to guess the right number between 1-20. The
-                    game has a score counter and it also keeps your highscore!
-                  </p>
-                  <a
-                    href="https://markvarga.github.io/guess-the-number-js-game/"
-                    target="_blank"
-                    ><input type="submit" class="primary" value="Live Demo"
-                  /></a>
-                </div>
-              </article>
-              <article>
-                <a
-                  href="https://github.com/MarkVarga/js-modal-windows"
-                  class="image"
-                  target="_blank"
-                  ><img src="images/html_css_js_thumbnail.jpeg" alt=""
-                /></a>
-                <div class="inner">
-                  <h4>JavaScript Modal Windows</h4>
-                  <p>
-                    Modal windows that open with an overlay and close by
-                    clicking on X, outside the modal window and pressing the
-                    Escape button. The project was made using HTML, CSS and
-                    JavaScript.
-                  </p>
-                  <a
-                    href="https://markvarga.github.io/js-modal-windows/"
-                    target="_blank"
-                    ><input type="submit" class="primary" value="Live Demo"
-                  /></a>
-                </div>
-              </article>
-              <article>
-                <a
-                  href="https://github.com/MarkVarga/js-dice-game"
-                  class="image"
-                  target="_blank"
-                  ><img src="images/html_css_js_thumbnail.jpeg" alt=""
-                /></a>
-                <div class="inner">
-                  <h4>JavaScript Dice Game</h4>
-                  <p>
-                    A cool game for 2 players made with HTML, CSS and JavaScript. With each dice roll you accumulate points which you can add to your total score, but be careful because if you roll number 1, you lose all your gathered points and it is the other player's turn. The player who collects 100 points first wins.
-                  </p>
-                  <a
-                    href="https://markvarga.github.io/js-dice-game/"
-                    target="_blank"
-                    ><input type="submit" class="primary" value="Live Demo"
-                  /></a>
-                </div>
-              </article>
+          </div>
+
+          <div class="practice-grid">
+            <article class="practice-card reveal">
+              <div class="practice-badge">01 · Agent Harness</div>
+              <h3>Claude Code Multi-Agent Setup</h3>
+              <p>
+                Built three tool-restricted subagents—a read-only code locator, a log &amp;
+                test-report triager, and a recipe-applying "minion" that executes a mandatory
+                verify command—paired with <strong>model-tiered delegation</strong> (Haiku for
+                mechanical sweeps, Sonnet for drafts, Opus for audits) to keep cost low and main
+                context clean.
+              </p>
+            </article>
+
+            <article class="practice-card reveal">
+              <div class="practice-badge">02 · Guardrails &amp; Continuity</div>
+              <h3>Hooks, Skills, Memory &amp; MCP</h3>
+              <p>
+                Implemented lifecycle <strong>hooks</strong> enforcing one-task-per-session
+                discipline and a write-blocking tutor mode, alongside handoff/pickup
+                <strong>skills</strong> and file-based <strong>memory</strong> carrying decisions,
+                gotchas, and runbooks across sessions—connected via <strong>MCP</strong> to an
+                Obsidian knowledge vault for specs.
+              </p>
+            </article>
+
+            <article class="practice-card reveal">
+              <div class="practice-badge">03 · Local Retrieval</div>
+              <h3>RAG Chat Prototype</h3>
+              <p>
+                Engineered a local RAG chat prototype combining Claude via the subscription CLI
+                with local <strong>Ollama embeddings</strong> for document retrieval behind a
+                <strong>React + MobX</strong> client—requiring zero external API keys.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills, Education & Languages -->
+      <section class="section section-alt" id="skills">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">Capabilities</p>
+            <h2>Technical Stack &amp; Background</h2>
+          </div>
+
+          <div class="skills-grid">
+            <div class="skill-group reveal">
+              <h3>AI &amp; LLM</h3>
+              <div class="chip-list">
+                <span>Claude Code</span>
+                <span>Custom Subagents &amp; Skills</span>
+                <span>Lifecycle Hooks</span>
+                <span>MCP</span>
+                <span>Model Routing</span>
+                <span>Agentic Workflows</span>
+                <span>RAG</span>
+                <span>Ollama</span>
+                <span>GitHub Copilot</span>
+                <span>Context Engineering</span>
+              </div>
+            </div>
+
+            <div class="skill-group reveal">
+              <h3>Frontend</h3>
+              <div class="chip-list">
+                <span>TypeScript</span>
+                <span>JavaScript (ES2024+)</span>
+                <span>React 19</span>
+                <span>TanStack Query</span>
+                <span>MobX</span>
+                <span>Redux</span>
+                <span>React Context</span>
+                <span>Zod</span>
+                <span>Tailwind CSS</span>
+                <span>SCSS / LESS</span>
+              </div>
+            </div>
+
+            <div class="skill-group reveal">
+              <h3>Backend &amp; Databases</h3>
+              <div class="chip-list">
+                <span>Node.js</span>
+                <span>Express.js</span>
+                <span>C# / .NET</span>
+                <span>ASP.NET Core</span>
+                <span>RESTful APIs</span>
+                <span>Swagger / OpenAPI</span>
+                <span>Keycloak (OIDC)</span>
+                <span>PostgreSQL</span>
+                <span>MongoDB</span>
+                <span>SQL</span>
+              </div>
+            </div>
+
+            <div class="skill-group reveal">
+              <h3>Testing &amp; DevOps</h3>
+              <div class="chip-list">
+                <span>Playwright</span>
+                <span>Vitest</span>
+                <span>Jest</span>
+                <span>Cypress</span>
+                <span>Puppeteer</span>
+                <span>Robot Framework</span>
+                <span>Postman</span>
+                <span>Vite</span>
+                <span>Webpack</span>
+                <span>Azure DevOps CI/CD</span>
+                <span>Git</span>
+                <span>Bash / PowerShell</span>
+              </div>
             </div>
           </div>
-        </section>
 
-        <section id="projects">
-          <div class="container">
-            <h3>Python Projects</h3>
-            <p>Check out my Python projects! Click on the picture to access the GitHub repository.</p>
-            <div class="features">
-              <article>
-                <a
-                  href="https://github.com/MarkVarga/Python-Rock-Paper-Scissor-Game"
-                  class="image"
-                  target="_blank"
-                  ><img src="images/python_thumbnail.png" alt=""
-                /></a>
-                <div class="inner">
-                  <h4>Rock, Paper, Scissors game</h4>
-                  <p>
-                    A cool Rock, Paper, Scissors game with a couple of extra
-                    functions. How it works: In the beginning of each round the
-                    program asks the user to choose rock, paper or scissor and
-                    then the program compares the user's choice to the
-                    computer's choice and decides who wins the round. The user
-                    can follow the score and the number of rounds played on the
-                    scoreboard. Once the user is done playing, the program shows
-                    the total score and rounds.
-                  </p>
-                </div>
-              </article>
-              <article>
-                <a
-                  href="https://github.com/MarkVarga/python_tic_tac_toe_game"
-                  class="image"
-                  target="_blank"
-                  ><img src="images/python_thumbnail.png" alt=""
-                /></a>
-                <div class="inner">
-                  <h4>Tic Tac Toe game</h4>
-                  <p>
-                    The classic Tic Tac Toe game, using Python and a graphical
-                    representation of the board in the console.
-                  </p>
-                </div>
-              </article>
-              <article>
-                <a
-                  href="https://github.com/MarkVarga/python_to_do_list_app"
-                  class="image"
-                  target="_blank"
-                  ><img src="images/python_thumbnail.png" alt=""
-                /></a>
-                <div class="inner">
-                  <h4>To-Do List app</h4>
-                  <p>
-                    A simple To-Do List application using Python. You can add,
-                    remove and list out your items.
-                  </p>
-                </div>
-              </article>
+          <!-- Education & Languages -->
+          <div class="credentials-grid reveal">
+            <div class="credential-card">
+              <p class="eyebrow">Education</p>
+              <h3>Anhembi Morumbi University</h3>
+              <p class="credential-detail">Systems Development and Analysis · 2020 – 2023</p>
+            </div>
+            <div class="credential-card">
+              <p class="eyebrow">Languages</p>
+              <div class="lang-list">
+                <span><strong>Hungarian</strong> Native</span>
+                <span><strong>English</strong> Fluent</span>
+                <span><strong>Portuguese</strong> Advanced</span>
+              </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- Four -->
-        <section id="contact">
-          <div class="container">
-            <h3>Contact Me</h3>
-            <p>
-              Did you like my projects? Feel free to get in touch via social
-              media or email!
+      <!-- Contact -->
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="contact-box reveal">
+            <p class="eyebrow">Let's Connect</p>
+            <h2>Open to Senior Engineering Opportunities</h2>
+            <p class="contact-sub">
+              Looking for a Senior Frontend, Full Stack, AI-Native, or Quality/SDET engineer?
+              Reach out directly by email or connect on LinkedIn.
             </p>
-            <div class="contact-section">
-              <ul class="icons">
-                <li>
-                  <a
-                    href="https://www.linkedin.com/in/markleventevarga/"
-                    class="icon brands fa-linkedin"
-                    target="_blank"
-                    ><span class="label">LinkedIn</span></a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/MarkVarga"
-                    class="icon brands fa-github"
-                    target="_blank"
-                    ><span class="label">Github</span></a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="mailto:vargamarklevente@gmail.com"
-                    class="icon solid fa-envelope"
-                    target="_blank"
-                    ><span class="label">Email</span></a
-                  >
-                </li>
-              </ul>
+
+            <div class="contact-actions">
+              <a class="btn btn-primary" href="mailto:vargamarklevente@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                vargamarklevente@gmail.com
+              </a>
+
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="copy-email-btn"
+                data-email="vargamarklevente@gmail.com"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+                <span id="copy-email-label">Copy Email</span>
+              </button>
+
+              <a
+                class="btn btn-secondary"
+                href="https://www.linkedin.com/in/markleventevarga/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
+
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/MarkVarga"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
+    </main>
 
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© <span id="year">2026</span> Mark Levente Varga</span>
+        <span>Budapest, Hungary · markvarga.github.io</span>
+      </div>
+    </footer>
 
-    <!-- Scripts -->
-    <script src="assets/js/jquery.min.js"></script>
-    <script src="assets/js/jquery.scrollex.min.js"></script>
-    <script src="assets/js/jquery.scrolly.min.js"></script>
-    <script src="assets/js/browser.min.js"></script>
-    <script src="assets/js/breakpoints.min.js"></script>
-    <script src="assets/js/util.js"></script>
-    <script src="assets/js/main.js"></script>
+    <script src="script.js"></script>
   </body>
 </html>

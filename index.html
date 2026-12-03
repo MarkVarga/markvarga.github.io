@@ -36,7 +36,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="styles.css?v=9" />
+    <link rel="stylesheet" href="styles.css?v=11" />
     <script>
       (function () {
         try {
@@ -56,6 +56,114 @@
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <!-- Entry Choice & Cinematic Hype Intro Overlay -->
+    <div
+      class="intro-overlay"
+      id="intro-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Portfolio entrance"
+      hidden
+    >
+      <div class="intro-ambient" aria-hidden="true"></div>
+      <div class="intro-letterbox intro-letterbox-top" aria-hidden="true"></div>
+      <div class="intro-letterbox intro-letterbox-bottom" aria-hidden="true"></div>
+
+      <!-- Top controls during intro -->
+      <div class="intro-topbar">
+        <button
+          type="button"
+          class="intro-ctrl-btn"
+          id="intro-sound-btn"
+          aria-pressed="false"
+          title="Toggle cinematic synth audio (muted by default)"
+        >
+          <span class="sound-dot" aria-hidden="true"></span>
+          <span id="intro-sound-label">Sound: Off</span>
+        </button>
+
+        <button type="button" class="intro-ctrl-btn" id="intro-skip-btn">
+          Skip to CV →
+        </button>
+      </div>
+
+      <!-- Stage 1: Entry Choice -->
+      <div class="intro-choice" id="intro-choice">
+        <div class="intro-mark">MV</div>
+        <p class="intro-eyebrow">Mark Levente Varga · Portfolio</p>
+        <h2 class="intro-heading">How do you want to enter?</h2>
+        <p class="intro-desc">
+          Take a 10-second cinematic intro—or jump straight to the senior engineering profile.
+        </p>
+        <div class="intro-actions">
+          <button type="button" class="btn btn-primary intro-hype-btn" id="intro-start-hype">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.14v14l11-7-11-7Z"></path>
+            </svg>
+            Give me the hype
+          </button>
+          <button type="button" class="btn btn-secondary" id="intro-go-cv">
+            Straight to the CV →
+          </button>
+        </div>
+        <p class="intro-kbd-hint">Press <kbd>Enter</kbd> for hype · <kbd>Esc</kbd> for CV</p>
+      </div>
+
+      <!-- Stage 2: Movie-Trailer Hype Beats -->
+      <div class="intro-cinema" id="intro-cinema" hidden>
+        <div class="cinema-beat" data-beat="0">
+          <h2 class="beat-title beat-track">In the era of AI…</h2>
+        </div>
+
+        <div class="cinema-beat" data-beat="1">
+          <h2 class="beat-title beat-muted">
+            Most engineers use it<br />as autocomplete.
+          </h2>
+        </div>
+
+        <div class="cinema-beat" data-beat="2">
+          <p class="beat-kicker kicker-violet">A DIFFERENT APPROACH</p>
+          <h2 class="beat-title">
+            One engineer builds<br /><span class="beat-accent">agentic systems.</span>
+          </h2>
+        </div>
+
+        <div class="cinema-beat" data-beat="3">
+          <div class="beat-slam-grid">
+            <div class="slam-item slam-1">
+              <span class="slam-num metric-yellow">ARCHITECT</span>
+              <span class="slam-txt">END-TO-END SYSTEMS</span>
+            </div>
+            <div class="slam-item slam-2">
+              <span class="slam-num metric-violet">AUTOMATE</span>
+              <span class="slam-txt">AGENTIC WORKFLOWS</span>
+            </div>
+            <div class="slam-item slam-3">
+              <span class="slam-num metric-green">VERIFY</span>
+              <span class="slam-txt">QUALITY AT SCALE</span>
+            </div>
+            <div class="slam-item slam-4">
+              <span class="slam-num">SHIP</span>
+              <span class="slam-txt">BUILT FOR PRODUCTION</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cinema-beat" data-beat="4">
+          <p class="beat-kicker kicker-green">READY TO SHIP</p>
+          <h2 class="beat-hero-name">MARK LEVENTE VARGA</h2>
+          <p class="beat-hero-sub">
+            Senior Software Engineer · AI-Native · Full Stack · Quality
+          </p>
+        </div>
+
+        <p class="cinema-tap-hint">Tap or press <kbd>Space</kbd> to advance</p>
+        <div class="cinema-progress-track" aria-hidden="true">
+          <div class="cinema-progress-fill" id="cinema-progress-fill"></div>
+        </div>
+      </div>
+    </div>
 
     <!-- Navigation -->
     <header class="site-header" id="top">
@@ -903,7 +1011,13 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <span>© <span id="year">2026</span> Mark Levente Varga</span>
-        <span>Budapest, Hungary · Press <kbd class="footer-kbd">⌘K</kbd> to navigate</span>
+        <div class="footer-right">
+          <button type="button" class="footer-replay-btn" id="footer-replay-btn">
+            ▶ Replay Intro
+          </button>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <span>Press <kbd class="footer-kbd">⌘K</kbd> to navigate</span>
+        </div>
       </div>
     </footer>
 
@@ -942,6 +1056,6 @@
     <!-- Subtle Toast -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="script.js?v=5"></script>
+    <script src="script.js?v=9"></script>
   </body>
 </html>

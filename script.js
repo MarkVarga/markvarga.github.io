@@ -448,6 +448,7 @@
     { group: "Role Lens", label: "View: Full Stack Engineer", sub: "lens", run: function () { setRoleLens("fullstack", false); } },
     { group: "Role Lens", label: "View: SDET / Quality Engineer", sub: "lens", run: function () { setRoleLens("sdet", false); } },
     { group: "Actions", label: "Toggle Theme (Kanagawa Wave / Lotus)", sub: "theme", run: toggleTheme },
+    { group: "Actions", label: "Replay Cinematic Intro", sub: "hype", run: function () { openIntro(false); } },
     { group: "Actions", label: "Copy Email Address", sub: "vargamarklevente@gmail.com", run: copyEmail },
     { group: "Actions", label: "Open LinkedIn Profile", sub: "external", run: function () { window.open("https://www.linkedin.com/in/markleventevarga/", "_blank", "noopener,noreferrer"); } },
     { group: "Actions", label: "Open GitHub Profile", sub: "external", run: function () { window.open("https://github.com/MarkVarga", "_blank", "noopener,noreferrer"); } }
@@ -633,4 +634,233 @@
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
+
+  // ---------- 13. Entry Choice & Cinematic Hype Intro ----------
+  var introOverlay = document.getElementById("intro-overlay");
+  var introChoice = document.getElementById("intro-choice");
+  var introCinema = document.getElementById("intro-cinema");
+  var introStartHypeBtn = document.getElementById("intro-start-hype");
+  var introGoCvBtn = document.getElementById("intro-go-cv");
+  var introSkipBtn = document.getElementById("intro-skip-btn");
+  var introSoundBtn = document.getElementById("intro-sound-btn");
+  var introSoundLabel = document.getElementById("intro-sound-label");
+  var footerReplayBtn = document.getElementById("footer-replay-btn");
+  var cinemaProgressFill = document.getElementById("cinema-progress-fill");
+  var cinemaBeats = introCinema ? Array.prototype.slice.call(introCinema.querySelectorAll(".cinema-beat")) : [];
+
+  var BEAT_DURATIONS = [2000, 2200, 2300, 2600, 2100];
+  var introState = "closed"; // closed | choice | playing
+  var currentBeat = -1;
+  var beatTimer = null;
+  var soundEnabled = false;
+  var audioCtx = null;
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(function () {});
+    }
+  }
+
+  function playBeatSound(beatIndex) {
+    if (!soundEnabled) return;
+    ensureAudio();
+    if (!audioCtx) return;
+
+    var now = audioCtx.currentTime;
+    var master = audioCtx.createGain();
+    master.gain.setValueAtTime(0.0001, now);
+    master.connect(audioCtx.destination);
+
+    // Subtle cinematic Kanagawa synth chords per beat
+    var chords = [
+      [110, 164.81],             // Beat 0: A2 + E3 deep swell
+      [98, 146.83],              // Beat 1: G2 + D3 cool tension
+      [130.81, 196, 246.94],     // Beat 2: Cmaj7 lift
+      [146.83, 220, 293.66],     // Beat 3: D5 impact punch
+      [110, 164.81, 220, 329.63] // Beat 4: A power chord title reveal
+    ];
+
+    var freqs = chords[beatIndex] || chords[0];
+    var dur = beatIndex === 4 ? 1.8 : 1.1;
+
+    master.gain.exponentialRampToValueAtTime(0.11, now + 0.08);
+    master.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+    freqs.forEach(function (freq) {
+      var osc = audioCtx.createOscillator();
+      var filter = audioCtx.createBiquadFilter();
+      osc.type = beatIndex === 3 ? "sawtooth" : "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(beatIndex === 4 ? 1100 : 620, now);
+      osc.connect(filter);
+      filter.connect(master);
+      osc.start(now);
+      osc.stop(now + dur + 0.05);
+    });
+  }
+
+  function setSoundEnabled(next) {
+    soundEnabled = Boolean(next);
+    if (soundEnabled) ensureAudio();
+    if (introSoundBtn) introSoundBtn.setAttribute("aria-pressed", String(soundEnabled));
+    if (introSoundLabel) introSoundLabel.textContent = soundEnabled ? "Sound: On" : "Sound: Off";
+  }
+
+  if (introSoundBtn) {
+    introSoundBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setSoundEnabled(!soundEnabled);
+    });
+  }
+
+  function clearIntroTimers() {
+    if (beatTimer) {
+      clearTimeout(beatTimer);
+      beatTimer = null;
+    }
+  }
+
+  function markIntroSeen() {
+    try {
+      sessionStorage.setItem("mv_intro_seen", "1");
+    } catch (e) {}
+  }
+
+  function closeIntro() {
+    if (!introOverlay || introState === "closed") return;
+    clearIntroTimers();
+    introState = "closed";
+    markIntroSeen();
+    introOverlay.classList.add("is-exiting");
+    document.body.style.overflow = "";
+    setTimeout(function () {
+      introOverlay.hidden = true;
+      introOverlay.classList.remove("is-exiting", "is-playing");
+      if (introChoice) introChoice.hidden = false;
+      if (introCinema) introCinema.hidden = true;
+      cinemaBeats.forEach(function (b) {
+        b.classList.remove("is-active", "is-leaving");
+      });
+      if (cinemaProgressFill) cinemaProgressFill.style.width = "0%";
+    }, 520);
+  }
+
+  function showBeat(index) {
+    clearIntroTimers();
+    if (index >= cinemaBeats.length) {
+      closeIntro();
+      return;
+    }
+
+    if (currentBeat >= 0 && cinemaBeats[currentBeat]) {
+      cinemaBeats[currentBeat].classList.remove("is-active");
+      cinemaBeats[currentBeat].classList.add("is-leaving");
+    }
+
+    currentBeat = index;
+    var beatEl = cinemaBeats[currentBeat];
+    if (beatEl) {
+      beatEl.classList.remove("is-leaving");
+      // Force reflow so rapid-fire slam animations replay cleanly on Replay Intro
+      void beatEl.offsetWidth;
+      beatEl.classList.add("is-active");
+    }
+
+    playBeatSound(currentBeat);
+
+    if (cinemaProgressFill) {
+      var pct = ((currentBeat + 1) / cinemaBeats.length) * 100;
+      cinemaProgressFill.style.width = pct + "%";
+    }
+
+    beatTimer = setTimeout(function () {
+      showBeat(currentBeat + 1);
+    }, BEAT_DURATIONS[currentBeat] || 2000);
+  }
+
+  function startHypeSequence() {
+    if (!introOverlay || !introChoice || !introCinema) return;
+    introState = "playing";
+    currentBeat = -1;
+    introChoice.hidden = true;
+    introCinema.hidden = false;
+    introOverlay.classList.add("is-playing");
+    cinemaBeats.forEach(function (b) {
+      b.classList.remove("is-active", "is-leaving");
+    });
+    showBeat(0);
+  }
+
+  function openIntro(autoPlayHype) {
+    if (!introOverlay || !introChoice || !introCinema) return;
+    clearIntroTimers();
+    introOverlay.hidden = false;
+    introOverlay.classList.remove("is-exiting", "is-playing");
+    document.body.style.overflow = "hidden";
+
+    if (autoPlayHype) {
+      startHypeSequence();
+    } else {
+      introState = "choice";
+      introChoice.hidden = false;
+      introCinema.hidden = true;
+      if (introStartHypeBtn) introStartHypeBtn.focus();
+    }
+  }
+
+  if (introStartHypeBtn) {
+    introStartHypeBtn.addEventListener("click", startHypeSequence);
+  }
+  if (introGoCvBtn) {
+    introGoCvBtn.addEventListener("click", closeIntro);
+  }
+  if (introSkipBtn) {
+    introSkipBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      closeIntro();
+    });
+  }
+  if (introCinema) {
+    introCinema.addEventListener("click", function () {
+      if (introState === "playing") showBeat(currentBeat + 1);
+    });
+  }
+  if (footerReplayBtn) {
+    footerReplayBtn.addEventListener("click", function () {
+      openIntro(false);
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (introState === "closed") return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeIntro();
+    } else if (introState === "choice" && e.key === "Enter") {
+      if (document.activeElement !== introGoCvBtn && document.activeElement !== introSkipBtn && document.activeElement !== introSoundBtn) {
+        e.preventDefault();
+        startHypeSequence();
+      }
+    } else if (introState === "playing" && (e.key === " " || e.key === "ArrowRight")) {
+      e.preventDefault();
+      showBeat(currentBeat + 1);
+    }
+  });
+
+  // Show Entry Choice once per browser session (unless ?skip=1 or hash deep-link)
+  (function initIntroOnLoad() {
+    var seen = false;
+    try {
+      seen = sessionStorage.getItem("mv_intro_seen") === "1";
+    } catch (e) {}
+    var hasSectionHash = window.location.hash && window.location.hash.length > 1;
+    if (!seen && !hasSectionHash && introOverlay) {
+      openIntro(false);
+    }
+  })();
 })();

@@ -1234,6 +1234,451 @@ main[data-active-lens]:not([data-active-lens="all"]) .chip-list span.lens-match 
   margin: 0 0.15rem;
 }
 
+.footer-right {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.footer-replay-btn {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.footer-replay-btn:hover {
+  background: var(--accent);
+  color: var(--btn-primary-text);
+}
+
+/* ---------- Entry Choice & Cinematic Hype Intro ---------- */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: #13131a;
+  color: #dcd7ba;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-overlay[hidden] {
+  display: none;
+}
+
+.intro-overlay.is-exiting {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.intro-ambient {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(45% 45% at 50% 42%, rgba(126, 156, 216, 0.16), transparent 68%),
+    radial-gradient(35% 35% at 68% 62%, rgba(149, 127, 184, 0.14), transparent 70%);
+  pointer-events: none;
+  transition: transform 1.2s ease, opacity 0.8s ease;
+}
+
+.intro-overlay.is-playing .intro-ambient {
+  transform: scale(1.12);
+}
+
+.intro-letterbox {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 0;
+  background: #0a0a0f;
+  z-index: 2;
+  transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.intro-letterbox-top { top: 0; }
+.intro-letterbox-bottom { bottom: 0; }
+
+.intro-overlay.is-playing .intro-letterbox {
+  height: 44px;
+}
+
+.intro-topbar {
+  position: fixed;
+  top: 1rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.intro-overlay.is-playing .intro-topbar {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.42rem 0.8rem;
+  border-radius: 999px;
+  color: #c8c093;
+  background: rgba(31, 31, 40, 0.75);
+  border: 1px solid rgba(220, 215, 186, 0.18);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.intro-ctrl-btn:hover {
+  color: #dcd7ba;
+  border-color: rgba(126, 156, 216, 0.5);
+  background: rgba(42, 42, 55, 0.9);
+}
+
+.sound-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #727169;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.intro-ctrl-btn[aria-pressed="true"] .sound-dot {
+  background: #98bb6c;
+  box-shadow: 0 0 0 4px rgba(152, 187, 108, 0.22);
+}
+
+/* Stage 1: Entry Choice */
+.intro-choice {
+  position: relative;
+  z-index: 3;
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+  padding: 2.25rem 1.75rem;
+  border-radius: 22px;
+  background: rgba(31, 31, 40, 0.76);
+  border: 1px solid rgba(220, 215, 186, 0.14);
+  box-shadow: 0 24px 64px -18px rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(14px);
+  animation: introFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-choice[hidden] {
+  display: none;
+}
+
+.intro-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  margin: 0 auto 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #7e9cd8;
+  background: rgba(126, 156, 216, 0.14);
+  border: 1px solid rgba(126, 156, 216, 0.36);
+}
+
+.intro-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #7e9cd8;
+  margin-bottom: 0.65rem;
+}
+
+.intro-heading {
+  font-size: clamp(1.65rem, 4.5vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #dcd7ba;
+  margin-bottom: 0.75rem;
+}
+
+.intro-desc {
+  font-size: 0.96rem;
+  color: #9e9b8f;
+  max-width: 38ch;
+  margin: 0 auto 1.75rem;
+}
+
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.intro-hype-btn {
+  background: linear-gradient(135deg, #7e9cd8, #957fb8);
+  color: #13131a;
+  box-shadow: 0 8px 28px -6px rgba(126, 156, 216, 0.5);
+}
+
+.intro-hype-btn:hover {
+  background: linear-gradient(135deg, #7fb4ca, #a38cc9);
+  color: #13131a;
+}
+
+.intro-choice .btn-secondary {
+  background: rgba(42, 42, 55, 0.9);
+  color: #dcd7ba;
+  border-color: rgba(220, 215, 186, 0.22);
+}
+
+.intro-choice .btn-secondary:hover {
+  background: #363646;
+  border-color: rgba(126, 156, 216, 0.45);
+}
+
+.intro-kbd-hint {
+  margin-top: 1.35rem;
+  font-size: 0.76rem;
+  color: #727169;
+}
+
+.intro-kbd-hint kbd,
+.cinema-tap-hint kbd {
+  background: rgba(42, 42, 55, 0.9);
+  border-color: rgba(220, 215, 186, 0.2);
+  color: #c8c093;
+}
+
+/* Stage 2: Movie-Trailer Hype Beats */
+.intro-cinema {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 900px;
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.intro-cinema[hidden] {
+  display: none;
+}
+
+.cinema-beat {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  transform: scale(0.94) translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cinema-beat.is-active {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.cinema-beat.is-leaving {
+  opacity: 0;
+  transform: scale(1.06) translateY(-8px);
+}
+
+.beat-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #7e9cd8;
+  margin-bottom: 0.9rem;
+}
+
+.kicker-violet { color: #957fb8; }
+.kicker-green { color: #98bb6c; }
+
+.beat-title {
+  font-size: clamp(2rem, 6.2vw, 4.1rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: #dcd7ba;
+}
+
+.beat-track {
+  white-space: nowrap;
+  font-size: clamp(1.55rem, 6.2vw, 4.1rem);
+  animation: slowZoom 2.2s ease-out both;
+}
+
+.beat-muted {
+  color: #9e9b8f;
+}
+
+.beat-accent {
+  background: linear-gradient(90deg, #7e9cd8, #957fb8, #7fb4ca);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Rapid-fire impact slam grid */
+.beat-slam-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  max-width: 680px;
+}
+
+.slam-item {
+  min-width: 0;
+  overflow: hidden;
+  background: rgba(42, 42, 55, 0.72);
+  border: 1px solid rgba(220, 215, 186, 0.16);
+  border-radius: 16px;
+  padding: 1.35rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  opacity: 0;
+  transform: scale(0.84) translateY(10px);
+}
+
+.cinema-beat.is-active .slam-item {
+  animation: slamIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cinema-beat.is-active .slam-1 { animation-delay: 0.05s; }
+.cinema-beat.is-active .slam-2 { animation-delay: 0.35s; }
+.cinema-beat.is-active .slam-3 { animation-delay: 0.65s; }
+.cinema-beat.is-active .slam-4 { animation-delay: 0.95s; }
+
+.slam-num {
+  font-size: clamp(1.35rem, 3.6vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #7e9cd8;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+
+.slam-txt {
+  font-family: var(--font-mono);
+  font-size: clamp(0.68rem, 1.6vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #c8c093;
+}
+
+/* Final title card */
+.beat-hero-name {
+  font-size: clamp(1.75rem, 6.8vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  color: #dcd7ba;
+  text-shadow: 0 0 40px rgba(126, 156, 216, 0.35);
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.beat-hero-sub {
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.78rem, 1.8vw, 1rem);
+  color: #7fb4ca;
+  letter-spacing: 0.04em;
+}
+
+.cinema-tap-hint {
+  position: fixed;
+  bottom: 58px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.76rem;
+  color: #727169;
+  white-space: nowrap;
+  z-index: 4;
+}
+
+.cinema-progress-track {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 44px;
+  height: 3px;
+  background: rgba(220, 215, 186, 0.12);
+  z-index: 5;
+}
+
+.cinema-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7e9cd8, #957fb8, #98bb6c);
+  transition: width 0.25s linear;
+}
+
+@keyframes introFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slowZoom {
+  from { transform: scale(0.94); }
+  to { transform: scale(1.03); }
+}
+
+@keyframes slamIn {
+  from {
+    opacity: 0;
+    transform: scale(0.84) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
 /* ---------- Command Palette Modal ---------- */
 .cmd-backdrop {
   position: fixed;
@@ -1404,6 +1849,12 @@ main[data-active-lens]:not([data-active-lens="all"]) .chip-list span.lens-match 
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  .beat-track,
+  .cinema-beat.is-active .slam-item {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -1627,5 +2078,43 @@ main[data-active-lens]:not([data-active-lens="all"]) .chip-list span.lens-match 
   .btn {
     padding: 0.72rem 0.9rem;
     font-size: 0.88rem;
+  }
+
+  .intro-choice {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .intro-actions {
+    flex-direction: column;
+  }
+
+  .intro-actions .btn {
+    width: 100%;
+  }
+
+  .intro-overlay.is-playing .intro-letterbox {
+    height: 24px;
+  }
+
+  .cinema-progress-track {
+    bottom: 24px;
+  }
+
+  .cinema-tap-hint {
+    bottom: 36px;
+  }
+
+  .beat-slam-grid {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+    gap: 0.65rem;
+  }
+
+  .slam-item {
+    padding: 0.85rem 1rem;
+  }
+
+  .beat-hero-sub {
+    padding: 0 0.5rem;
   }
 }

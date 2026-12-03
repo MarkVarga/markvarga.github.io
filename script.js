@@ -3,11 +3,15 @@
 
   // 1. Theme Toggle
   var themeToggle = document.getElementById("theme-toggle");
+  var themeColorMeta = document.getElementById("theme-color-meta");
   if (themeToggle) {
     themeToggle.addEventListener("click", function () {
       var current = document.documentElement.getAttribute("data-theme") || "dark";
       var next = current === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
+      if (themeColorMeta) {
+        themeColorMeta.setAttribute("content", next === "light" ? "#faf6e8" : "#1f1f28");
+      }
       try {
         localStorage.setItem("theme", next);
       } catch (e) {}

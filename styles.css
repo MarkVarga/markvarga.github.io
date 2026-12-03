@@ -53,6 +53,7 @@
 }
 
 [data-theme="light"] {
+  color-scheme: light;
   color-scheme: only light;
   /* Kanagawa Lotus (Light — bright, airy washi paper) */
   --bg: #fcfaf2;
@@ -111,6 +112,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
+  background-color: var(--bg);
 }
 
 body {

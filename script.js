@@ -10,7 +10,7 @@
       var next = current === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
       if (themeColorMeta) {
-        themeColorMeta.setAttribute("content", next === "light" ? "#faf6e8" : "#1f1f28");
+        themeColorMeta.setAttribute("content", next === "light" ? "#fcfaf2" : "#1f1f28");
       }
       try {
         localStorage.setItem("theme", next);

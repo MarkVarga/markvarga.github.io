@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#1f1f28" id="theme-color-meta" />
     <title>Mark Levente Varga — Senior Software Engineer</title>
     <meta
@@ -36,7 +36,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=3" />
     <script>
       (function () {
         try {
@@ -49,7 +49,7 @@
           }
           document.documentElement.setAttribute("data-theme", theme);
           var meta = document.getElementById("theme-color-meta");
-          if (meta) meta.setAttribute("content", theme === "light" ? "#faf6e8" : "#1f1f28");
+          if (meta) meta.setAttribute("content", theme === "light" ? "#fcfaf2" : "#1f1f28");
         } catch (e) {}
       })();
     </script>
@@ -678,6 +678,6 @@
       </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
   </body>
 </html>

@@ -1,24 +1,44 @@
 (function () {
   "use strict";
 
-  // 1. Theme Toggle
-  var themeToggle = document.getElementById("theme-toggle");
-  var themeColorMeta = document.getElementById("theme-color-meta");
-  if (themeToggle) {
-    themeToggle.addEventListener("click", function () {
-      var current = document.documentElement.getAttribute("data-theme") || "dark";
-      var next = current === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      if (themeColorMeta) {
-        themeColorMeta.setAttribute("content", next === "light" ? "#fcfaf2" : "#1f1f28");
-      }
-      try {
-        localStorage.setItem("theme", next);
-      } catch (e) {}
-    });
+  var reducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- Toast Helper ----------
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-shown");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove("is-shown");
+    }, 2200);
   }
 
-  // 2. Mobile Navigation Menu
+  // ---------- 1. Theme Toggle ----------
+  var themeToggle = document.getElementById("theme-toggle");
+  var themeColorMeta = document.getElementById("theme-color-meta");
+
+  function toggleTheme() {
+    var current = document.documentElement.getAttribute("data-theme") || "dark";
+    var next = current === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute("content", next === "light" ? "#fcfaf2" : "#1f1f28");
+    }
+    try {
+      localStorage.setItem("theme", next);
+    } catch (e) {}
+    showToast(next === "light" ? "Theme: Kanagawa Lotus (Light)" : "Theme: Kanagawa Wave (Dark)");
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", toggleTheme);
+  }
+
+  // ---------- 2. Mobile Navigation Menu ----------
   var menuBtn = document.getElementById("mobile-menu-btn");
   var navLinks = document.getElementById("nav-links");
   if (menuBtn && navLinks) {
@@ -35,29 +55,362 @@
     });
   }
 
-  // 3. Copy Email to Clipboard
+  // ---------- 3. Scroll Reading Progress Bar ----------
+  var progressBar = document.getElementById("scroll-progress");
+  if (progressBar) {
+    var scrollTicking = false;
+    var updateScrollProgress = function () {
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      var ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+      progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+      scrollTicking = false;
+    };
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollProgress);
+        }
+      },
+      { passive: true }
+    );
+    updateScrollProgress();
+  }
+
+  // ---------- 4. Spotlight Hover (Desktop Pointer Only) ----------
+  var finePointer =
+    window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (finePointer) {
+    document.querySelectorAll(".spotlight").forEach(function (el) {
+      var raf = null;
+      el.addEventListener("pointermove", function (e) {
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          var rect = el.getBoundingClientRect();
+          el.style.setProperty("--mx", e.clientX - rect.left + "px");
+          el.style.setProperty("--my", e.clientY - rect.top + "px");
+          raf = null;
+        });
+      });
+    });
+  }
+
+  // ---------- 5. Role Lens Switcher ----------
+  var mainEl = document.getElementById("main-content");
+  var heroRoleEl = document.getElementById("hero-role");
+  var heroSummaryEl = document.getElementById("hero-summary");
+  var lensButtons = document.querySelectorAll("[data-lens-btn]");
+  var lensTaggedEls = document.querySelectorAll("[data-lens-tags]");
+
+  var LENS_CONTENT = {
+    all: {
+      role: "Senior Software Engineer · AI-Native · Full Stack · Quality Engineering",
+      summary:
+        '6+ years designing, modernizing, and testing enterprise web applications across <strong>healthcare, insurance, aviation, digital signing, and telecom</strong>. Specialized in <strong>TypeScript, React, Node.js, and C#/.NET</strong>—combining deep frontend architecture, Playwright test engineering, and disciplined <strong>agentic AI workflows</strong> to ship high-reliability systems faster.'
+    },
+    ai: {
+      role: "AI-Native Software Engineer · Agentic Workflows · TypeScript",
+      summary:
+        'Treats AI as an engineering system rather than autocomplete: runs a customized <strong>Claude Code harness</strong> with purpose-built subagents, skills, hooks, and model-tiered delegation (Haiku / Sonnet / Opus). Delivered <strong>800+ class-to-hooks conversions</strong>, an <strong>AI clinical assistant frontend</strong>, and local <strong>Ollama RAG</strong> prototypes.'
+    },
+    fullstack: {
+      role: "Full Stack Software Engineer · React · Node.js · TypeScript · C#/.NET",
+      summary:
+        'Owns enterprise web features end to end across <strong>React 19, TypeScript, TanStack Query, Node.js/Express, and C#/.NET</strong>. Led large-scale modernizations—cutting builds <strong>5× faster</strong> (Webpack → Vite 6), migrating Jest → Vitest, and modernizing legacy desktop workflows for healthcare and insurance.'
+    },
+    sdet: {
+      role: "Software Development Engineer in Test · Playwright · TypeScript",
+      summary:
+        'Developer-first quality engineer who built a <strong>90+ test Playwright suite</strong> from scratch replacing Robot Framework (~2× faster runs), designed <strong>QA sign-off reports</strong> with videos and Excel exports, hardened <strong>Azure DevOps CI gates</strong>, and root-causes flaky tests across UI, API, and backend.'
+    }
+  };
+
+  function setRoleLens(lens, silent) {
+    if (!LENS_CONTENT[lens] || !mainEl) return;
+    mainEl.setAttribute("data-active-lens", lens);
+
+    if (heroRoleEl) heroRoleEl.textContent = LENS_CONTENT[lens].role;
+    if (heroSummaryEl) heroSummaryEl.innerHTML = LENS_CONTENT[lens].summary;
+
+    lensButtons.forEach(function (btn) {
+      var active = btn.getAttribute("data-lens-btn") === lens;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+
+    lensTaggedEls.forEach(function (el) {
+      el.classList.remove("lens-match", "lens-dim");
+      if (lens === "all") return;
+      var tags = (el.getAttribute("data-lens-tags") || "").split(/\s+/);
+      if (tags.indexOf(lens) !== -1) {
+        el.classList.add("lens-match");
+      } else {
+        el.classList.add("lens-dim");
+      }
+    });
+
+    if (!silent) {
+      var labels = { all: "Overview", ai: "AI-Native", fullstack: "Full Stack", sdet: "SDET / QA" };
+      showToast("Lens: " + labels[lens]);
+    }
+  }
+
+  lensButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setRoleLens(btn.getAttribute("data-lens-btn"), false);
+    });
+  });
+
+  // ---------- 6. Interactive AI Agent Harness ----------
+  var HARNESS_SCENARIOS = {
+    migration: {
+      outcome: "Outcome: 800+ components migrated · 0 regressions",
+      steps: [
+        {
+          step: "STEP 01",
+          tier: "Haiku",
+          tierClass: "tier-haiku",
+          title: "Code Locator Subagent",
+          perm: "tools: read-only · grep / glob",
+          detail:
+            "Scans the legacy React tree to map class components, lifecycle methods, MobX decorators, and prop interfaces without polluting the main context window."
+        },
+        {
+          step: "STEP 02",
+          tier: "Sonnet",
+          tierClass: "tier-sonnet",
+          title: "Recipe Minion Subagent",
+          perm: "tools: scoped edit + verify cmd",
+          detail:
+            "Applies one deterministic class-to-hooks recipe across bounded batches of files, preserving observer/MobX semantics and strict TypeScript types."
+        },
+        {
+          step: "STEP 03",
+          tier: "Opus + Gate",
+          tierClass: "tier-opus",
+          title: "Type-Check, Vitest & Audit",
+          perm: "gate: tsc --noEmit · vitest · review",
+          detail:
+            "Every batch passes strict TypeScript checks and Vitest suites before Opus audits edge cases and lifecycle hooks enforce clean session boundaries."
+        }
+      ]
+    },
+    playwright: {
+      outcome: "Outcome: 90+ E2E tests · ~2× faster · QA sign-off ready",
+      steps: [
+        {
+          step: "STEP 01",
+          tier: "Haiku",
+          tierClass: "tier-haiku",
+          title: "Log & Trace Triager",
+          perm: "tools: read-only · logs / traces",
+          detail:
+            "Ingests Azure DevOps CI logs, Playwright traces, and failure screenshots to cluster flaky specs by root cause (timing, auth, or API latency)."
+        },
+        {
+          step: "STEP 02",
+          tier: "Sonnet",
+          tierClass: "tier-sonnet",
+          title: "Fixture & Spec Stabilizer",
+          perm: "tools: scoped edit · spec files",
+          detail:
+            "Replaces brittle waits with deterministic locators and production-build test targets—cutting slowest screen loads from 34s down to 10s."
+        },
+        {
+          step: "STEP 03",
+          tier: "QA Gate",
+          tierClass: "tier-gate",
+          title: "Tester-Facing Acceptance Report",
+          perm: "output: videos · notes · Excel export",
+          detail:
+            "Runs 35+ specs and generates a structured report with per-step notes, flakiness explanations, video recordings, and Excel data exports for QA sign-off."
+        }
+      ]
+    },
+    rag: {
+      outcome: "Outcome: Zero API keys · persistent cross-session memory",
+      steps: [
+        {
+          step: "STEP 01",
+          tier: "MCP",
+          tierClass: "tier-gate",
+          title: "Obsidian Spec Vault",
+          perm: "protocol: Model Context Protocol",
+          detail:
+            "Pulls architecture notes, domain specs, and known gotchas directly from an Obsidian knowledge vault into the session via MCP."
+        },
+        {
+          step: "STEP 02",
+          tier: "Ollama",
+          tierClass: "tier-haiku",
+          title: "Local Embedding Retrieval",
+          perm: "runtime: local Ollama + React/MobX",
+          detail:
+            "Embeds and retrieves relevant documentation locally using Ollama behind a React + MobX client paired with Claude CLI—no external API keys required."
+        },
+        {
+          step: "STEP 03",
+          tier: "Hooks",
+          tierClass: "tier-opus",
+          title: "Continuity & Handoff Skills",
+          perm: "guardrails: 1-task/session · memory",
+          detail:
+            "Lifecycle hooks enforce one-task-per-session focus (plus a write-blocking tutor mode), while handoff/pickup skills persist decisions across sessions."
+        }
+      ]
+    }
+  };
+
+  var harnessPipeline = document.getElementById("harness-pipeline");
+  var harnessFooter = document.getElementById("harness-footer");
+  var harnessTabs = document.querySelectorAll("[data-scenario]");
+  var harnessStepBtn = document.getElementById("harness-step-btn");
+  var activeScenario = "migration";
+  var activeStepIdx = 0;
+
+  function renderHarness() {
+    if (!harnessPipeline || !harnessFooter) return;
+    var data = HARNESS_SCENARIOS[activeScenario];
+    if (!data) return;
+
+    harnessPipeline.innerHTML = data.steps
+      .map(function (s, idx) {
+        var activeClass = idx === activeStepIdx ? " is-active" : "";
+        return (
+          '<button type="button" class="harness-node' +
+          activeClass +
+          '" data-step-idx="' +
+          idx +
+          '" aria-pressed="' +
+          String(idx === activeStepIdx) +
+          '">' +
+          '<div class="node-head">' +
+          '<span class="node-step">' +
+          s.step +
+          "</span>" +
+          '<span class="node-tier ' +
+          s.tierClass +
+          '">' +
+          s.tier +
+          "</span>" +
+          "</div>" +
+          "<h4>" +
+          s.title +
+          "</h4>" +
+          '<span class="node-perm">' +
+          s.perm +
+          "</span>" +
+          "</button>"
+        );
+      })
+      .join("");
+
+    var currentStep = data.steps[activeStepIdx];
+    harnessFooter.innerHTML =
+      "<div><strong>" +
+      currentStep.title +
+      ":</strong> " +
+      currentStep.detail +
+      '</div><span class="harness-outcome">' +
+      data.outcome +
+      "</span>";
+
+    harnessPipeline.querySelectorAll("[data-step-idx]").forEach(function (node) {
+      node.addEventListener("click", function () {
+        activeStepIdx = Number(node.getAttribute("data-step-idx"));
+        renderHarness();
+      });
+    });
+  }
+
+  harnessTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      activeScenario = tab.getAttribute("data-scenario");
+      activeStepIdx = 0;
+      harnessTabs.forEach(function (t) {
+        var sel = t === tab;
+        t.classList.toggle("is-active", sel);
+        t.setAttribute("aria-selected", String(sel));
+      });
+      renderHarness();
+    });
+  });
+
+  if (harnessStepBtn) {
+    harnessStepBtn.addEventListener("click", function () {
+      var steps = HARNESS_SCENARIOS[activeScenario].steps;
+      activeStepIdx = (activeStepIdx + 1) % steps.length;
+      renderHarness();
+    });
+  }
+
+  renderHarness();
+
+  // ---------- 7. Animated Metric Counters ----------
+  var metricEls = document.querySelectorAll("[data-count]");
+  if (!reducedMotion && "IntersectionObserver" in window && metricEls.length) {
+    var counterObserver = new IntersectionObserver(
+      function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          var target = Number(el.getAttribute("data-count"));
+          var suffix = el.getAttribute("data-suffix") || "";
+          var duration = 700;
+          var start = performance.now();
+
+          function tick(now) {
+            var p = Math.min(1, (now - start) / duration);
+            var eased = 1 - Math.pow(1 - p, 3);
+            var val = Math.round(target * eased);
+            el.textContent = val + suffix;
+            if (p < 1) {
+              requestAnimationFrame(tick);
+            } else {
+              el.textContent = target + suffix;
+            }
+          }
+          requestAnimationFrame(tick);
+          observer.unobserve(el);
+        });
+      },
+      { threshold: 0.4 }
+    );
+
+    metricEls.forEach(function (el) {
+      counterObserver.observe(el);
+    });
+  }
+
+  // ---------- 8. Copy Email ----------
   var copyBtn = document.getElementById("copy-email-btn");
   var copyLabel = document.getElementById("copy-email-label");
-  if (copyBtn && copyLabel) {
-    copyBtn.addEventListener("click", function () {
-      var email = copyBtn.getAttribute("data-email");
-      if (!email) return;
 
-      var onCopied = function () {
+  function copyEmail() {
+    var email = "vargamarklevente@gmail.com";
+    var onCopied = function () {
+      if (copyLabel) {
         copyLabel.textContent = "Copied!";
         setTimeout(function () {
           copyLabel.textContent = "Copy Email";
         }, 2000);
-      };
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(onCopied).catch(function () {
-          fallbackCopy(email, onCopied);
-        });
-      } else {
-        fallbackCopy(email, onCopied);
       }
-    });
+      showToast("Email copied to clipboard");
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(onCopied).catch(function () {
+        fallbackCopy(email, onCopied);
+      });
+    } else {
+      fallbackCopy(email, onCopied);
+    }
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", copyEmail);
   }
 
   function fallbackCopy(text, cb) {
@@ -75,9 +428,162 @@
     document.body.removeChild(textarea);
   }
 
-  // 4. Scroll Reveal
+  // ---------- 9. Command Palette (⌘K / Ctrl+K) ----------
+  var cmdBackdrop = document.getElementById("cmd-backdrop");
+  var cmdInput = document.getElementById("cmd-input");
+  var cmdList = document.getElementById("cmd-list");
+  var cmdOpenBtn = document.getElementById("cmd-open-btn");
+  var cmdCloseBtn = document.getElementById("cmd-close-btn");
+  var lastFocus = null;
+  var selectedCmdIdx = 0;
+
+  var COMMANDS = [
+    { group: "Navigate", label: "Core Pillars", sub: "#focus", run: function () { jumpTo("#focus"); } },
+    { group: "Navigate", label: "Professional Experience", sub: "#experience", run: function () { jumpTo("#experience"); } },
+    { group: "Navigate", label: "Interactive AI Harness", sub: "#ai-practice", run: function () { jumpTo("#ai-practice"); } },
+    { group: "Navigate", label: "Technical Stack & Education", sub: "#skills", run: function () { jumpTo("#skills"); } },
+    { group: "Navigate", label: "Contact", sub: "#contact", run: function () { jumpTo("#contact"); } },
+    { group: "Role Lens", label: "View: Overview (All)", sub: "lens", run: function () { setRoleLens("all", false); } },
+    { group: "Role Lens", label: "View: AI-Native Engineer", sub: "lens", run: function () { setRoleLens("ai", false); } },
+    { group: "Role Lens", label: "View: Full Stack Engineer", sub: "lens", run: function () { setRoleLens("fullstack", false); } },
+    { group: "Role Lens", label: "View: SDET / Quality Engineer", sub: "lens", run: function () { setRoleLens("sdet", false); } },
+    { group: "Actions", label: "Toggle Theme (Kanagawa Wave / Lotus)", sub: "theme", run: toggleTheme },
+    { group: "Actions", label: "Copy Email Address", sub: "vargamarklevente@gmail.com", run: copyEmail },
+    { group: "Actions", label: "Open LinkedIn Profile", sub: "external", run: function () { window.open("https://www.linkedin.com/in/markleventevarga/", "_blank", "noopener,noreferrer"); } },
+    { group: "Actions", label: "Open GitHub Profile", sub: "external", run: function () { window.open("https://github.com/MarkVarga", "_blank", "noopener,noreferrer"); } }
+  ];
+
+  function jumpTo(selector) {
+    var target = document.querySelector(selector);
+    if (target) target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+  }
+
+  function getFilteredCommands(query) {
+    var q = (query || "").trim().toLowerCase();
+    if (!q) return COMMANDS;
+    return COMMANDS.filter(function (c) {
+      return (c.label + " " + c.group + " " + c.sub).toLowerCase().indexOf(q) !== -1;
+    });
+  }
+
+  function renderCommands() {
+    if (!cmdList || !cmdInput) return;
+    var items = getFilteredCommands(cmdInput.value);
+    if (!items.length) {
+      cmdList.innerHTML = '<div class="cmd-empty">No matching commands</div>';
+      return;
+    }
+    if (selectedCmdIdx >= items.length) selectedCmdIdx = 0;
+
+    var html = "";
+    var lastGroup = "";
+    items.forEach(function (item, idx) {
+      if (item.group !== lastGroup) {
+        lastGroup = item.group;
+        html += '<div class="cmd-group-label">' + item.group + "</div>";
+      }
+      var sel = idx === selectedCmdIdx ? " is-selected" : "";
+      html +=
+        '<button type="button" class="cmd-item' +
+        sel +
+        '" role="option" aria-selected="' +
+        String(idx === selectedCmdIdx) +
+        '" data-cmd-idx="' +
+        idx +
+        '">' +
+        "<span>" +
+        item.label +
+        '</span><span class="cmd-item-sub">' +
+        item.sub +
+        "</span></button>";
+    });
+
+    cmdList.innerHTML = html;
+    cmdList.querySelectorAll("[data-cmd-idx]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var idx = Number(btn.getAttribute("data-cmd-idx"));
+        executeCommand(items[idx]);
+      });
+    });
+  }
+
+  function executeCommand(cmd) {
+    if (!cmd) return;
+    closePalette();
+    cmd.run();
+  }
+
+  function openPalette() {
+    if (!cmdBackdrop || !cmdInput) return;
+    lastFocus = document.activeElement;
+    cmdBackdrop.hidden = false;
+    cmdInput.value = "";
+    selectedCmdIdx = 0;
+    renderCommands();
+    cmdInput.focus();
+    document.body.style.overflow = "hidden";
+  }
+
+  function closePalette() {
+    if (!cmdBackdrop) return;
+    cmdBackdrop.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  if (cmdOpenBtn) cmdOpenBtn.addEventListener("click", openPalette);
+  if (cmdCloseBtn) cmdCloseBtn.addEventListener("click", closePalette);
+  if (cmdBackdrop) {
+    cmdBackdrop.addEventListener("click", function (e) {
+      if (e.target === cmdBackdrop) closePalette();
+    });
+  }
+
+  if (cmdInput) {
+    cmdInput.addEventListener("input", function () {
+      selectedCmdIdx = 0;
+      renderCommands();
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (cmdBackdrop && cmdBackdrop.hidden) {
+        openPalette();
+      } else {
+        closePalette();
+      }
+      return;
+    }
+
+    if (!cmdBackdrop || cmdBackdrop.hidden) return;
+
+    var items = getFilteredCommands(cmdInput ? cmdInput.value : "");
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closePalette();
+    } else if (e.key === "ArrowDown" && items.length) {
+      e.preventDefault();
+      selectedCmdIdx = (selectedCmdIdx + 1) % items.length;
+      renderCommands();
+      var activeEl = cmdList.querySelector(".is-selected");
+      if (activeEl) activeEl.scrollIntoView({ block: "nearest" });
+    } else if (e.key === "ArrowUp" && items.length) {
+      e.preventDefault();
+      selectedCmdIdx = (selectedCmdIdx - 1 + items.length) % items.length;
+      renderCommands();
+      var activeUp = cmdList.querySelector(".is-selected");
+      if (activeUp) activeUp.scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter" && items.length) {
+      e.preventDefault();
+      executeCommand(items[selectedCmdIdx]);
+    }
+  });
+
+  // ---------- 10. Scroll Reveal ----------
   var revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && revealEls.length) {
+  if (!reducedMotion && "IntersectionObserver" in window && revealEls.length) {
     var revealObserver = new IntersectionObserver(
       function (entries, observer) {
         entries.forEach(function (entry) {
@@ -87,7 +593,7 @@
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
     );
 
     revealEls.forEach(function (el) {
@@ -99,7 +605,7 @@
     });
   }
 
-  // 5. Active Section Highlighting in Nav
+  // ---------- 11. Active Section Highlighting in Nav ----------
   var sections = document.querySelectorAll("main section[id]");
   var navAnchors = document.querySelectorAll(".nav-links a[href^='#']");
   if ("IntersectionObserver" in window && sections.length && navAnchors.length) {
@@ -122,7 +628,7 @@
     });
   }
 
-  // 6. Dynamic Footer Year
+  // ---------- 12. Dynamic Footer Year ----------
   var yearEl = document.getElementById("year");
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());

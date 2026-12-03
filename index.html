@@ -36,7 +36,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="stylesheet" href="styles.css?v=8" />
     <script>
       (function () {
         try {
@@ -76,10 +76,24 @@
         <div class="nav-actions">
           <button
             type="button"
+            class="cmd-trigger"
+            id="cmd-open-btn"
+            aria-label="Open command palette"
+            title="Command palette (Ctrl+K / ⌘K)"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <kbd>⌘K</kbd>
+          </button>
+
+          <button
+            type="button"
             class="icon-btn"
             id="theme-toggle"
-            aria-label="Toggle light and dark theme"
-            title="Toggle theme"
+            aria-label="Toggle Kanagawa Wave and Lotus theme"
+            title="Toggle theme (Wave / Lotus)"
           >
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
@@ -110,9 +124,10 @@
           </button>
         </div>
       </div>
+      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     </header>
 
-    <main id="main-content">
+    <main id="main-content" data-active-lens="all">
       <!-- Hero -->
       <section class="hero">
         <div class="container hero-grid">
@@ -124,17 +139,28 @@
 
             <h1>Mark Levente Varga</h1>
 
-            <p class="hero-role">
+            <p class="hero-role" id="hero-role">
               Senior Software Engineer · AI-Native · Full Stack · Quality Engineering
             </p>
 
-            <p class="hero-summary">
+            <p class="hero-summary" id="hero-summary">
               6+ years designing, modernizing, and testing enterprise web applications across
               <strong>healthcare, insurance, aviation, digital signing, and telecom</strong>.
               Specialized in <strong>TypeScript, React, Node.js, and C#/.NET</strong>—combining
               deep frontend architecture, Playwright test engineering, and disciplined
               <strong>agentic AI workflows</strong> to ship high-reliability systems faster.
             </p>
+
+            <!-- Role Lens Switcher -->
+            <div class="lens-bar" role="group" aria-label="Recruiter role lens">
+              <span class="lens-label">View as:</span>
+              <div class="lens-pills">
+                <button type="button" class="lens-btn is-active" data-lens-btn="all" aria-pressed="true">Overview</button>
+                <button type="button" class="lens-btn" data-lens-btn="ai" aria-pressed="false">AI-Native</button>
+                <button type="button" class="lens-btn" data-lens-btn="fullstack" aria-pressed="false">Full Stack</button>
+                <button type="button" class="lens-btn" data-lens-btn="sdet" aria-pressed="false">SDET / QA</button>
+              </div>
+            </div>
 
             <div class="hero-cta">
               <a class="btn btn-primary" href="#contact">
@@ -185,27 +211,153 @@
         <!-- Impact Metrics Strip -->
         <div class="container">
           <div class="metrics-strip reveal">
-            <div class="metric-card">
-              <span class="metric-value">6+ yrs</span>
+            <div class="metric-card spotlight" data-lens-tags="all fullstack ai sdet">
+              <span class="metric-value" data-count="6" data-suffix="+ yrs">6+ yrs</span>
               <span class="metric-label">Enterprise Software Delivery</span>
             </div>
-            <div class="metric-card">
-              <span class="metric-value">5× faster</span>
+            <div class="metric-card spotlight" data-lens-tags="all fullstack ai">
+              <span class="metric-value metric-yellow" data-count="5" data-suffix="× faster">5× faster</span>
               <span class="metric-label">Webpack → Vite 6 Builds (12.5m → 2.5m)</span>
             </div>
-            <div class="metric-card">
-              <span class="metric-value">800+</span>
+            <div class="metric-card spotlight" data-lens-tags="all ai fullstack">
+              <span class="metric-value metric-violet" data-count="800" data-suffix="+">800+</span>
               <span class="metric-label">Class → Hooks via Agentic Workflows</span>
             </div>
-            <div class="metric-card">
-              <span class="metric-value">90+ E2E</span>
+            <div class="metric-card spotlight" data-lens-tags="all sdet fullstack">
+              <span class="metric-value metric-green" data-count="90" data-suffix="+ E2E">90+ E2E</span>
               <span class="metric-label">Playwright Tests Built from Scratch</span>
             </div>
           </div>
         </div>
+
+        <!-- Hokusai Great Wave off Kanagawa SVG -->
+        <div class="wave-divider" aria-hidden="true">
+          <svg viewBox="0 0 1440 245" preserveAspectRatio="xMidYMax slice">
+            <g transform="translate(0, 25)">
+            <!-- Distant horizon mist / sun glow -->
+            <circle class="hokusai-sun" cx="965" cy="96" r="38"></circle>
+
+            <!-- Mount Fuji in the distance -->
+            <path
+              class="hokusai-fuji"
+              d="M780,206 Q875,188 945,118 L965,104 L985,118 Q1055,188 1155,206 Z"
+            ></path>
+            <!-- Mount Fuji snow cap -->
+            <path
+              class="hokusai-snow"
+              d="M936,128 L965,104 L994,128 L982,134 L973,125 L965,135 L956,124 L946,133 Z"
+            ></path>
+
+            <!-- Far background swell -->
+            <path
+              class="hokusai-swell-back"
+              d="M0,170 C180,145 360,185 580,164 C820,142 1040,178 1440,146 L1440,220 L0,220 Z"
+            ></path>
+
+            <!-- Iconic Great Wave main body curling from left to right -->
+            <path
+              class="hokusai-wave-body"
+              d="M-20,220 L-20,126
+                 C70,96 165,34 295,22
+                 C415,10 535,38 595,88
+                 C620,108 625,134 600,142
+                 C574,150 558,128 538,118
+                 C495,96 420,96 365,126
+                 C310,156 300,192 385,196
+                 C540,204 710,152 910,172
+                 C1095,190 1265,148 1460,166
+                 L1460,220 Z"
+            ></path>
+
+            <!-- Deep indigo inner woodblock striations inside the Great Wave -->
+            <path
+              class="hokusai-stripe"
+              d="M20,176 C120,118 225,58 345,48 C430,42 505,62 555,96"
+              fill="none"
+            ></path>
+            <path
+              class="hokusai-stripe"
+              d="M65,202 C165,146 255,86 365,72 C435,64 495,78 532,102"
+              fill="none"
+            ></path>
+            <path
+              class="hokusai-stripe-soft"
+              d="M140,214 C225,162 295,108 388,92 C442,84 485,92 515,108"
+              fill="none"
+            ></path>
+
+            <!-- Iconic Hokusai curling foam claws on the crest -->
+            <path
+              class="hokusai-foam"
+              d="M275,26
+                 C320,14 378,12 436,22
+                 C488,30 542,48 584,78
+                 C605,94 622,114 612,132
+                 C605,144 590,142 586,130
+                 C582,118 596,114 590,102
+                 C582,88 564,84 562,98
+                 C560,110 572,118 560,124
+                 C548,130 538,116 540,104
+                 C542,90 524,80 512,92
+                 C502,102 510,114 498,116
+                 C486,118 478,104 484,92
+                 C490,80 468,68 450,78
+                 C436,86 438,98 426,98
+                 C412,98 410,82 420,72
+                 C395,60 358,56 322,64
+                 C285,72 252,88 228,102
+                 C246,72 260,40 275,26 Z"
+            ></path>
+
+            <!-- Secondary foreground curling wave (lower left) -->
+            <path
+              class="hokusai-wave-fore"
+              d="M-20,220 L-20,178
+                 C60,160 135,124 218,130
+                 C272,134 308,162 325,184
+                 C295,182 268,166 232,168
+                 C186,170 156,198 195,212
+                 C315,216 485,182 685,194
+                 C925,208 1170,172 1460,188
+                 L1460,220 Z"
+            ></path>
+
+            <!-- Foreground wave foam crest -->
+            <path
+              class="hokusai-foam"
+              d="M175,134 C205,124 244,126 278,140 C304,150 322,168 330,184
+                 C314,178 302,166 290,170 C278,174 274,160 260,156
+                 C244,152 234,162 222,158 C208,154 196,144 175,134 Z"
+            ></path>
+
+            <!-- Right-side rolling crest -->
+            <path
+              class="hokusai-foam-soft"
+              d="M1080,178 C1155,158 1245,152 1335,164 C1385,170 1420,176 1455,184
+                 C1410,182 1365,176 1315,174 C1230,172 1155,184 1080,178 Z"
+            ></path>
+
+            <!-- Woodblock sea-spray droplets -->
+            <g class="hokusai-spray">
+              <circle cx="578" cy="44" r="3.2"></circle>
+              <circle cx="606" cy="58" r="2.5"></circle>
+              <circle cx="628" cy="76" r="3"></circle>
+              <circle cx="642" cy="96" r="2.2"></circle>
+              <circle cx="626" cy="116" r="2.4"></circle>
+              <circle cx="654" cy="68" r="1.9"></circle>
+              <circle cx="548" cy="30" r="2.4"></circle>
+              <circle cx="516" cy="20" r="2"></circle>
+              <circle cx="668" cy="88" r="1.8"></circle>
+              <circle cx="318" cy="144" r="2.4"></circle>
+              <circle cx="338" cy="156" r="2"></circle>
+              <circle cx="352" cy="170" r="1.8"></circle>
+            </g>
+            </g>
+          </svg>
+        </div>
       </section>
 
-      <!-- Engineering Focus / Pillars -->
+      <!-- Engineering Focus / Bento Pillars -->
       <section class="section" id="focus">
         <div class="container">
           <div class="section-head reveal">
@@ -218,12 +370,15 @@
           </div>
 
           <div class="pillars-grid">
-            <article class="card reveal">
-              <div class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
+            <article class="card spotlight reveal" data-lens-tags="ai">
+              <div class="card-top">
+                <div class="card-icon icon-violet" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </div>
+                <span class="pillar-tag tag-violet">AI-Native</span>
               </div>
               <h3>AI-Native Engineering</h3>
               <p>
@@ -233,13 +388,16 @@
               </p>
             </article>
 
-            <article class="card reveal">
-              <div class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="16 18 22 12 16 6"></polyline>
-                  <polyline points="8 6 2 12 8 18"></polyline>
-                  <line x1="14" y1="4" x2="10" y2="20"></line>
-                </svg>
+            <article class="card spotlight reveal" data-lens-tags="fullstack">
+              <div class="card-top">
+                <div class="card-icon icon-blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                    <line x1="14" y1="4" x2="10" y2="20"></line>
+                  </svg>
+                </div>
+                <span class="pillar-tag tag-blue">Full Stack</span>
               </div>
               <h3>Full Stack &amp; Modernization</h3>
               <p>
@@ -249,12 +407,15 @@
               </p>
             </article>
 
-            <article class="card reveal">
-              <div class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                  <path d="m9 12 2 2 4-4"></path>
-                </svg>
+            <article class="card spotlight reveal" data-lens-tags="sdet">
+              <div class="card-top">
+                <div class="card-icon icon-green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                </div>
+                <span class="pillar-tag tag-green">Quality / SDET</span>
               </div>
               <h3>Quality &amp; Test Automation</h3>
               <p>
@@ -285,7 +446,7 @@
                 <span class="timeline-dates">Mar 2026 – Present</span>
                 <span class="timeline-domain">Healthcare · eHealth</span>
               </div>
-              <div class="timeline-card">
+              <div class="timeline-card spotlight">
                 <div class="timeline-header">
                   <div>
                     <h3>Senior Frontend Developer</h3>
@@ -293,30 +454,30 @@
                   </div>
                 </div>
                 <ul class="impact-list">
-                  <li>
+                  <li data-lens-tags="ai fullstack">
                     Built the frontend of an <strong>AI-powered clinical assistant</strong> in React
                     and TypeScript, enabling retrieval, citation, and presentation of healthcare
                     documentation from historical patient care episodes.
                   </li>
-                  <li>
+                  <li data-lens-tags="fullstack ai">
                     Led the migration of a large React &amp; TypeScript codebase from
                     <strong>Webpack to Vite 6</strong>—resolving MobX decorator issues,
                     multi-instance crashes, CSS-module typings, and SPA routing—cutting production
                     builds from <strong>12.5 to ~2.5 minutes (5× faster)</strong> and prototyping a
                     Vite 8 (Rolldown) upgrade that halves it again.
                   </li>
-                  <li>
+                  <li data-lens-tags="ai fullstack">
                     Converted <strong>800+ class components to function components with hooks</strong>
                     using a customized <strong>AI Agentic Workflow</strong> with purpose-built
                     agents and skills, preserving behavior while improving performance.
                   </li>
-                  <li>
+                  <li data-lens-tags="sdet fullstack">
                     Built a <strong>Playwright E2E automation suite</strong> from scratch (90+ tests
                     across 35+ specs) replacing Robot Framework—roughly <strong>halving spec run
                     times</strong> (slowest screen load 34s → 10s)—plus a tester-facing QA report
                     with per-step notes, flakiness explanations, videos, and Excel exports.
                   </li>
-                  <li>
+                  <li data-lens-tags="sdet fullstack">
                     Migrated unit tests from <strong>Jest 28 to Vitest 4</strong>, upgraded
                     TypeScript toward TS 7, hardened Azure DevOps CI pipelines (npm feed OAuth,
                     heap OOM fixes, strict type-check gates), and delivered
@@ -324,7 +485,15 @@
                   </li>
                 </ul>
                 <div class="tag-row">
-                  <span>React</span><span>TypeScript</span><span>Vite 6</span><span>Playwright</span><span>Vitest</span><span>MobX</span><span>C#/.NET</span><span>Azure DevOps</span><span>Claude Code</span>
+                  <span data-lens-tags="fullstack ai">React</span>
+                  <span data-lens-tags="fullstack ai sdet">TypeScript</span>
+                  <span data-lens-tags="fullstack">Vite 6</span>
+                  <span data-lens-tags="sdet">Playwright</span>
+                  <span data-lens-tags="sdet fullstack">Vitest</span>
+                  <span data-lens-tags="fullstack">MobX</span>
+                  <span data-lens-tags="fullstack">C#/.NET</span>
+                  <span data-lens-tags="sdet fullstack">Azure DevOps</span>
+                  <span data-lens-tags="ai">Claude Code</span>
                 </div>
               </div>
             </article>
@@ -335,7 +504,7 @@
                 <span class="timeline-dates">Jan 2025 – Feb 2026</span>
                 <span class="timeline-domain">Enterprise · Insurance</span>
               </div>
-              <div class="timeline-card">
+              <div class="timeline-card spotlight">
                 <div class="timeline-header">
                   <div>
                     <h3>Mid-level Frontend Developer</h3>
@@ -343,28 +512,33 @@
                   </div>
                 </div>
                 <ul class="impact-list">
-                  <li>
+                  <li data-lens-tags="fullstack">
                     Architected and developed complex, data-heavy enterprise screens and multi-step
                     forms with <strong>React 19</strong> and <strong>TypeScript</strong>, ensuring
                     strict type safety and smooth rendering across large datasets.
                   </li>
-                  <li>
+                  <li data-lens-tags="fullstack">
                     Managed asynchronous server state, caching, and background sync with
                     <strong>TanStack Query</strong> alongside React Context for modular shared
                     state.
                   </li>
-                  <li>
+                  <li data-lens-tags="fullstack sdet">
                     Implemented schema-based, type-safe validation with <strong>Zod</strong> and an
                     accessible, responsive UI component layer with <strong>Tailwind CSS</strong>.
                   </li>
-                  <li>
+                  <li data-lens-tags="fullstack ai">
                     Partnered with UX/UI designers and backend engineers to migrate legacy desktop
                     workflows to scalable web applications while mentoring junior developers and
-                    raising code review standards.
+                    raising code review standards with GitHub Copilot.
                   </li>
                 </ul>
                 <div class="tag-row">
-                  <span>React 19</span><span>TypeScript</span><span>TanStack Query</span><span>Zod</span><span>Tailwind CSS</span><span>GitHub Copilot</span>
+                  <span data-lens-tags="fullstack">React 19</span>
+                  <span data-lens-tags="fullstack sdet">TypeScript</span>
+                  <span data-lens-tags="fullstack">TanStack Query</span>
+                  <span data-lens-tags="fullstack sdet">Zod</span>
+                  <span data-lens-tags="fullstack">Tailwind CSS</span>
+                  <span data-lens-tags="ai">GitHub Copilot</span>
                 </div>
               </div>
             </article>
@@ -375,7 +549,7 @@
                 <span class="timeline-dates">Jan 2023 – Jan 2025</span>
                 <span class="timeline-domain">SaaS · Digital Signing</span>
               </div>
-              <div class="timeline-card">
+              <div class="timeline-card spotlight">
                 <div class="timeline-header">
                   <div>
                     <h3>Mid-level Frontend Developer</h3>
@@ -383,23 +557,26 @@
                   </div>
                 </div>
                 <ul class="impact-list">
-                  <li>
+                  <li data-lens-tags="fullstack">
                     Engineered core features and UI enhancements for a web application enabling
                     users to upload PDF documents and apply <strong>secure, certified digital
                     signatures</strong> using React and TypeScript.
                   </li>
-                  <li>
+                  <li data-lens-tags="sdet">
                     Authored comprehensive <strong>Cypress end-to-end test suites</strong> to
                     validate critical document-signing flows and prevent regressions across releases.
                   </li>
-                  <li>
+                  <li data-lens-tags="fullstack sdet">
                     Produced technical analysis documentation breaking down frontend architecture,
                     edge cases, and API integration requirements, and hosted sprint demos for
                     stakeholders.
                   </li>
                 </ul>
                 <div class="tag-row">
-                  <span>React</span><span>TypeScript</span><span>Cypress</span><span>Technical Analysis</span>
+                  <span data-lens-tags="fullstack">React</span>
+                  <span data-lens-tags="fullstack sdet">TypeScript</span>
+                  <span data-lens-tags="sdet">Cypress</span>
+                  <span data-lens-tags="fullstack">Technical Analysis</span>
                 </div>
               </div>
             </article>
@@ -410,7 +587,7 @@
                 <span class="timeline-dates">Mar 2022 – Jan 2023</span>
                 <span class="timeline-domain">Aviation · Operations</span>
               </div>
-              <div class="timeline-card">
+              <div class="timeline-card spotlight">
                 <div class="timeline-header">
                   <div>
                     <h3>Junior Frontend Developer</h3>
@@ -418,17 +595,20 @@
                   </div>
                 </div>
                 <ul class="impact-list">
-                  <li>
+                  <li data-lens-tags="fullstack">
                     Developed and maintained <strong>cross-platform operational applications</strong>
                     used by airline crew members with React, TypeScript, and Apache Cordova.
                   </li>
-                  <li>
+                  <li data-lens-tags="fullstack">
                     Built new UI features and enhanced shared component libraries to improve
                     usability and consistency across aviation workflow modules.
                   </li>
                 </ul>
                 <div class="tag-row">
-                  <span>React</span><span>TypeScript</span><span>Apache Cordova</span><span>Shared UI</span>
+                  <span data-lens-tags="fullstack">React</span>
+                  <span data-lens-tags="fullstack">TypeScript</span>
+                  <span data-lens-tags="fullstack">Apache Cordova</span>
+                  <span data-lens-tags="fullstack">Shared UI</span>
                 </div>
               </div>
             </article>
@@ -439,7 +619,7 @@
                 <span class="timeline-dates">Jul 2021 – Mar 2022</span>
                 <span class="timeline-domain">Telecom · Enterprise</span>
               </div>
-              <div class="timeline-card">
+              <div class="timeline-card spotlight">
                 <div class="timeline-header">
                   <div>
                     <h3>Junior Frontend Developer</h3>
@@ -447,22 +627,27 @@
                   </div>
                 </div>
                 <ul class="impact-list">
-                  <li>
+                  <li data-lens-tags="fullstack">
                     Built modular frontend components with <strong>React and Redux</strong> on
                     MERN-stack internal enterprise applications for an international
                     telecommunications client.
                   </li>
-                  <li>
+                  <li data-lens-tags="fullstack">
                     Collaborated on backend and API integrations using <strong>Node.js, Express.js,
                     and Axios</strong>, documenting REST APIs with Swagger/OpenAPI.
                   </li>
-                  <li>
+                  <li data-lens-tags="sdet fullstack">
                     Verified API endpoints with Postman and automated browser/UI workflows using
                     <strong>Puppeteer</strong> while applying DRY and TDD practices.
                   </li>
                 </ul>
                 <div class="tag-row">
-                  <span>React</span><span>Redux</span><span>Node.js</span><span>Express.js</span><span>Swagger/OpenAPI</span><span>Puppeteer</span>
+                  <span data-lens-tags="fullstack">React</span>
+                  <span data-lens-tags="fullstack">Redux</span>
+                  <span data-lens-tags="fullstack">Node.js</span>
+                  <span data-lens-tags="fullstack">Express.js</span>
+                  <span data-lens-tags="sdet fullstack">Swagger/OpenAPI</span>
+                  <span data-lens-tags="sdet">Puppeteer</span>
                 </div>
               </div>
             </article>
@@ -470,49 +655,93 @@
         </div>
       </section>
 
-      <!-- AI Engineering Practice -->
+      <!-- AI Engineering Practice + Interactive Agent Harness Visualizer -->
       <section class="section" id="ai-practice">
         <div class="container">
           <div class="section-head reveal">
             <p class="eyebrow">AI Engineering Practice</p>
-            <h2>Structured Agentic Systems</h2>
+            <h2>Interactive Agentic Harness</h2>
             <p class="section-sub">
-              Beyond ad-hoc prompting: repeatable agent harnesses, cost-aware model routing,
-              verification guardrails, and local retrieval prototypes.
+              Select a real workflow below to inspect how tasks route across tool-restricted
+              subagents, tiered models, lifecycle hooks, and mandatory verification gates.
             </p>
           </div>
 
+          <!-- Interactive Scenario Switcher -->
+          <div class="harness-shell spotlight reveal">
+            <div class="harness-toolbar">
+              <div class="harness-tabs" role="tablist" aria-label="Agentic workflow scenarios">
+                <button
+                  type="button"
+                  class="harness-tab is-active"
+                  role="tab"
+                  aria-selected="true"
+                  data-scenario="migration"
+                >
+                  800+ Hooks Migration
+                </button>
+                <button
+                  type="button"
+                  class="harness-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-scenario="playwright"
+                >
+                  Playwright Flake Triage
+                </button>
+                <button
+                  type="button"
+                  class="harness-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-scenario="rag"
+                >
+                  Obsidian MCP &amp; Local RAG
+                </button>
+              </div>
+              <button type="button" class="harness-step-btn" id="harness-step-btn">
+                Step through →
+              </button>
+            </div>
+
+            <div class="harness-pipeline" id="harness-pipeline" aria-live="polite">
+              <!-- Populated & updated by script.js -->
+            </div>
+
+            <div class="harness-footer" id="harness-footer">
+              <!-- Active step detail bar -->
+            </div>
+          </div>
+
           <div class="practice-grid">
-            <article class="practice-card reveal">
-              <div class="practice-badge">01 · Agent Harness</div>
+            <article class="practice-card spotlight reveal">
+              <div class="practice-badge badge-violet">01 · Agent Harness</div>
               <h3>Claude Code Multi-Agent Setup</h3>
               <p>
-                Built three tool-restricted subagents—a read-only code locator, a log &amp;
-                test-report triager, and a recipe-applying "minion" that executes a mandatory
-                verify command—paired with <strong>model-tiered delegation</strong> (Haiku for
-                mechanical sweeps, Sonnet for drafts, Opus for audits) to keep cost low and main
-                context clean.
+                Three tool-restricted subagents—a read-only code locator, a log &amp; test-report
+                triager, and a recipe-applying "minion" that runs a mandatory verify command—with
+                <strong>model-tiered delegation</strong> (Haiku for mechanical sweeps, Sonnet for
+                drafts, Opus for audits).
               </p>
             </article>
 
-            <article class="practice-card reveal">
-              <div class="practice-badge">02 · Guardrails &amp; Continuity</div>
+            <article class="practice-card spotlight reveal">
+              <div class="practice-badge badge-yellow">02 · Guardrails &amp; Continuity</div>
               <h3>Hooks, Skills, Memory &amp; MCP</h3>
               <p>
-                Implemented lifecycle <strong>hooks</strong> enforcing one-task-per-session
-                discipline and a write-blocking tutor mode, alongside handoff/pickup
-                <strong>skills</strong> and file-based <strong>memory</strong> carrying decisions,
-                gotchas, and runbooks across sessions—connected via <strong>MCP</strong> to an
-                Obsidian knowledge vault for specs.
+                Lifecycle <strong>hooks</strong> enforcing one-task-per-session discipline and a
+                write-blocking tutor mode, plus handoff/pickup <strong>skills</strong>, file-based
+                <strong>memory</strong>, and <strong>MCP</strong> integration with an Obsidian vault
+                for specs.
               </p>
             </article>
 
-            <article class="practice-card reveal">
-              <div class="practice-badge">03 · Local Retrieval</div>
+            <article class="practice-card spotlight reveal">
+              <div class="practice-badge badge-green">03 · Local Retrieval</div>
               <h3>RAG Chat Prototype</h3>
               <p>
-                Engineered a local RAG chat prototype combining Claude via the subscription CLI
-                with local <strong>Ollama embeddings</strong> for document retrieval behind a
+                Local RAG chat prototype combining Claude via the subscription CLI with local
+                <strong>Ollama embeddings</strong> for document retrieval behind a
                 <strong>React + MobX</strong> client—requiring zero external API keys.
               </p>
             </article>
@@ -529,81 +758,81 @@
           </div>
 
           <div class="skills-grid">
-            <div class="skill-group reveal">
+            <div class="skill-group spotlight reveal" data-lens-tags="ai">
               <h3>AI &amp; LLM</h3>
               <div class="chip-list">
-                <span>Claude Code</span>
-                <span>Custom Subagents &amp; Skills</span>
-                <span>Lifecycle Hooks</span>
-                <span>MCP</span>
-                <span>Model Routing</span>
-                <span>Agentic Workflows</span>
-                <span>RAG</span>
-                <span>Ollama</span>
-                <span>GitHub Copilot</span>
-                <span>Context Engineering</span>
+                <span data-lens-tags="ai">Claude Code</span>
+                <span data-lens-tags="ai">Custom Subagents &amp; Skills</span>
+                <span data-lens-tags="ai">Lifecycle Hooks</span>
+                <span data-lens-tags="ai">MCP</span>
+                <span data-lens-tags="ai">Model Routing</span>
+                <span data-lens-tags="ai">Agentic Workflows</span>
+                <span data-lens-tags="ai">RAG</span>
+                <span data-lens-tags="ai">Ollama</span>
+                <span data-lens-tags="ai fullstack sdet">GitHub Copilot</span>
+                <span data-lens-tags="ai">Context Engineering</span>
               </div>
             </div>
 
-            <div class="skill-group reveal">
+            <div class="skill-group spotlight reveal" data-lens-tags="fullstack">
               <h3>Frontend</h3>
               <div class="chip-list">
-                <span>TypeScript</span>
-                <span>JavaScript (ES2024+)</span>
-                <span>React 19</span>
-                <span>TanStack Query</span>
-                <span>MobX</span>
-                <span>Redux</span>
-                <span>React Context</span>
-                <span>Zod</span>
-                <span>Tailwind CSS</span>
-                <span>SCSS / LESS</span>
+                <span data-lens-tags="fullstack ai sdet">TypeScript</span>
+                <span data-lens-tags="fullstack sdet">JavaScript (ES2024+)</span>
+                <span data-lens-tags="fullstack ai">React 19</span>
+                <span data-lens-tags="fullstack">TanStack Query</span>
+                <span data-lens-tags="fullstack ai">MobX</span>
+                <span data-lens-tags="fullstack">Redux</span>
+                <span data-lens-tags="fullstack">React Context</span>
+                <span data-lens-tags="fullstack sdet">Zod</span>
+                <span data-lens-tags="fullstack">Tailwind CSS</span>
+                <span data-lens-tags="fullstack">SCSS / LESS</span>
               </div>
             </div>
 
-            <div class="skill-group reveal">
+            <div class="skill-group spotlight reveal" data-lens-tags="fullstack">
               <h3>Backend &amp; Databases</h3>
               <div class="chip-list">
-                <span>Node.js</span>
-                <span>Express.js</span>
-                <span>C# / .NET</span>
-                <span>ASP.NET Core</span>
-                <span>RESTful APIs</span>
-                <span>Swagger / OpenAPI</span>
-                <span>Keycloak (OIDC)</span>
-                <span>PostgreSQL</span>
-                <span>MongoDB</span>
-                <span>SQL</span>
+                <span data-lens-tags="fullstack ai">Node.js</span>
+                <span data-lens-tags="fullstack">Express.js</span>
+                <span data-lens-tags="fullstack sdet">C# / .NET</span>
+                <span data-lens-tags="fullstack">ASP.NET Core</span>
+                <span data-lens-tags="fullstack sdet">RESTful APIs</span>
+                <span data-lens-tags="fullstack sdet">Swagger / OpenAPI</span>
+                <span data-lens-tags="fullstack sdet">Keycloak (OIDC)</span>
+                <span data-lens-tags="fullstack">PostgreSQL</span>
+                <span data-lens-tags="fullstack">MongoDB</span>
+                <span data-lens-tags="fullstack">SQL</span>
               </div>
             </div>
 
-            <div class="skill-group reveal">
+            <div class="skill-group spotlight reveal" data-lens-tags="sdet">
               <h3>Testing &amp; DevOps</h3>
               <div class="chip-list">
-                <span>Playwright</span>
-                <span>Vitest</span>
-                <span>Jest</span>
-                <span>Cypress</span>
-                <span>Puppeteer</span>
-                <span>Robot Framework</span>
-                <span>Postman</span>
-                <span>Vite</span>
-                <span>Webpack</span>
-                <span>Azure DevOps CI/CD</span>
-                <span>Git</span>
-                <span>Bash / PowerShell</span>
+                <span data-lens-tags="sdet fullstack">Playwright</span>
+                <span data-lens-tags="sdet fullstack">Vitest</span>
+                <span data-lens-tags="sdet fullstack">Jest</span>
+                <span data-lens-tags="sdet">Cypress</span>
+                <span data-lens-tags="sdet">Puppeteer</span>
+                <span data-lens-tags="sdet">Robot Framework</span>
+                <span data-lens-tags="sdet">Postman</span>
+                <span data-lens-tags="fullstack">Vite</span>
+                <span data-lens-tags="fullstack">Webpack</span>
+                <span data-lens-tags="sdet fullstack">Azure DevOps CI/CD</span>
+                <span data-lens-tags="fullstack sdet ai">Git</span>
+                <span data-lens-tags="sdet fullstack ai">Bash / PowerShell</span>
               </div>
             </div>
           </div>
 
           <!-- Education & Languages -->
           <div class="credentials-grid reveal">
-            <div class="credential-card">
+            <div class="credential-card spotlight">
               <p class="eyebrow">Education</p>
               <h3>Anhembi Morumbi University</h3>
               <p class="credential-detail">Systems Development and Analysis · 2020 – 2023</p>
             </div>
-            <div class="credential-card">
+            <div class="credential-card spotlight">
               <p class="eyebrow">Languages</p>
               <div class="lang-list">
                 <span><strong>Hungarian</strong> Native</span>
@@ -618,7 +847,7 @@
       <!-- Contact -->
       <section class="section" id="contact">
         <div class="container">
-          <div class="contact-box reveal">
+          <div class="contact-box spotlight reveal">
             <p class="eyebrow">Let's Connect</p>
             <h2>Open to Senior Engineering Opportunities</h2>
             <p class="contact-sub">
@@ -674,10 +903,45 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <span>© <span id="year">2026</span> Mark Levente Varga</span>
-        <span>Budapest, Hungary · markvarga.github.io</span>
+        <span>Budapest, Hungary · Press <kbd class="footer-kbd">⌘K</kbd> to navigate</span>
       </div>
     </footer>
 
-    <script src="script.js?v=3"></script>
+    <!-- Command Palette Modal -->
+    <div class="cmd-backdrop" id="cmd-backdrop" hidden>
+      <div
+        class="cmd-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Command palette"
+      >
+        <div class="cmd-input-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input
+            type="text"
+            id="cmd-input"
+            placeholder="Jump to section, switch role lens, or run an action..."
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Filter commands"
+          />
+          <button type="button" class="cmd-esc" id="cmd-close-btn" aria-label="Close command palette">ESC</button>
+        </div>
+        <div class="cmd-list" id="cmd-list" role="listbox"></div>
+        <div class="cmd-hint-bar">
+          <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+          <span><kbd>↵</kbd> select</span>
+          <span><kbd>esc</kbd> close</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js?v=5"></script>
   </body>
 </html>

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#1f1f28" id="theme-color-meta" />
+    <meta name="theme-color" content="#19161d" id="theme-color-meta" />
     <title>Mark Levente Varga — Senior Software Engineer</title>
     <meta
       name="description"
@@ -25,7 +25,7 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F1F28'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-weight='700' font-size='26' fill='%237E9CD8'%3EMV%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2319161D'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-weight='700' font-size='26' fill='%23F2A65A'%3EMV%3C/text%3E%3C/svg%3E"
     />
 
     <!-- Fonts -->
@@ -36,7 +36,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="styles.css?v=12" />
+    <link rel="stylesheet" href="styles.css?v=13" />
     <script>
       (function () {
         try {
@@ -49,7 +49,7 @@
           }
           document.documentElement.setAttribute("data-theme", theme);
           var meta = document.getElementById("theme-color-meta");
-          if (meta) meta.setAttribute("content", theme === "light" ? "#fcfaf2" : "#1f1f28");
+          if (meta) meta.setAttribute("content", theme === "light" ? "#f5f2ea" : "#19161d");
         } catch (e) {}
       })();
     </script>
@@ -201,8 +201,8 @@
             type="button"
             class="icon-btn"
             id="theme-toggle"
-            aria-label="Toggle Kanagawa Wave and Lotus theme"
-            title="Toggle theme (Wave / Lotus)"
+            aria-label="Toggle Mango Midnight Dusk and Sunlit Parchment theme"
+            title="Toggle theme (Mango Midnight Dusk / Sunlit Parchment)"
           >
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
@@ -339,129 +339,57 @@
           </div>
         </div>
 
-        <!-- Hokusai Great Wave off Kanagawa SVG -->
+        <!-- Mango Editor Sunset & Terminal Horizon SVG -->
         <div class="wave-divider" aria-hidden="true">
-          <svg viewBox="0 0 1440 245" preserveAspectRatio="xMidYMax slice">
-            <g transform="translate(0, 25)">
-            <!-- Distant horizon mist / sun glow -->
-            <circle class="hokusai-sun" cx="965" cy="96" r="38"></circle>
+          <svg viewBox="0 0 1440 210" preserveAspectRatio="xMidYMax slice">
+            <!-- Mango sunset glow -->
+            <circle cx="1060" cy="112" r="74" fill="var(--mango-sun)"></circle>
+            <circle cx="1060" cy="112" r="42" fill="var(--mango-sun-core)"></circle>
 
-            <!-- Mount Fuji in the distance -->
-            <path
-              class="hokusai-fuji"
-              d="M780,206 Q875,188 945,118 L965,104 L985,118 Q1055,188 1155,206 Z"
-            ></path>
-            <!-- Mount Fuji snow cap -->
-            <path
-              class="hokusai-snow"
-              d="M936,128 L965,104 L994,128 L982,134 L973,125 L965,135 L956,124 L946,133 Z"
-            ></path>
-
-            <!-- Far background swell -->
-            <path
-              class="hokusai-swell-back"
-              d="M0,170 C180,145 360,185 580,164 C820,142 1040,178 1440,146 L1440,220 L0,220 Z"
-            ></path>
-
-            <!-- Iconic Great Wave main body curling from left to right -->
-            <path
-              class="hokusai-wave-body"
-              d="M-20,220 L-20,126
-                 C70,96 165,34 295,22
-                 C415,10 535,38 595,88
-                 C620,108 625,134 600,142
-                 C574,150 558,128 538,118
-                 C495,96 420,96 365,126
-                 C310,156 300,192 385,196
-                 C540,204 710,152 910,172
-                 C1095,190 1265,148 1460,166
-                 L1460,220 Z"
-            ></path>
-
-            <!-- Deep indigo inner woodblock striations inside the Great Wave -->
-            <path
-              class="hokusai-stripe"
-              d="M20,176 C120,118 225,58 345,48 C430,42 505,62 555,96"
-              fill="none"
-            ></path>
-            <path
-              class="hokusai-stripe"
-              d="M65,202 C165,146 255,86 365,72 C435,64 495,78 532,102"
-              fill="none"
-            ></path>
-            <path
-              class="hokusai-stripe-soft"
-              d="M140,214 C225,162 295,108 388,92 C442,84 485,92 515,108"
-              fill="none"
-            ></path>
-
-            <!-- Iconic Hokusai curling foam claws on the crest -->
-            <path
-              class="hokusai-foam"
-              d="M275,26
-                 C320,14 378,12 436,22
-                 C488,30 542,48 584,78
-                 C605,94 622,114 612,132
-                 C605,144 590,142 586,130
-                 C582,118 596,114 590,102
-                 C582,88 564,84 562,98
-                 C560,110 572,118 560,124
-                 C548,130 538,116 540,104
-                 C542,90 524,80 512,92
-                 C502,102 510,114 498,116
-                 C486,118 478,104 484,92
-                 C490,80 468,68 450,78
-                 C436,86 438,98 426,98
-                 C412,98 410,82 420,72
-                 C395,60 358,56 322,64
-                 C285,72 252,88 228,102
-                 C246,72 260,40 275,26 Z"
-            ></path>
-
-            <!-- Secondary foreground curling wave (lower left) -->
-            <path
-              class="hokusai-wave-fore"
-              d="M-20,220 L-20,178
-                 C60,160 135,124 218,130
-                 C272,134 308,162 325,184
-                 C295,182 268,166 232,168
-                 C186,170 156,198 195,212
-                 C315,216 485,182 685,194
-                 C925,208 1170,172 1460,188
-                 L1460,220 Z"
-            ></path>
-
-            <!-- Foreground wave foam crest -->
-            <path
-              class="hokusai-foam"
-              d="M175,134 C205,124 244,126 278,140 C304,150 322,168 330,184
-                 C314,178 302,166 290,170 C278,174 274,160 260,156
-                 C244,152 234,162 222,158 C208,154 196,144 175,134 Z"
-            ></path>
-
-            <!-- Right-side rolling crest -->
-            <path
-              class="hokusai-foam-soft"
-              d="M1080,178 C1155,158 1245,152 1335,164 C1385,170 1420,176 1455,184
-                 C1410,182 1365,176 1315,174 C1230,172 1155,184 1080,178 Z"
-            ></path>
-
-            <!-- Woodblock sea-spray droplets -->
-            <g class="hokusai-spray">
-              <circle cx="578" cy="44" r="3.2"></circle>
-              <circle cx="606" cy="58" r="2.5"></circle>
-              <circle cx="628" cy="76" r="3"></circle>
-              <circle cx="642" cy="96" r="2.2"></circle>
-              <circle cx="626" cy="116" r="2.4"></circle>
-              <circle cx="654" cy="68" r="1.9"></circle>
-              <circle cx="548" cy="30" r="2.4"></circle>
-              <circle cx="516" cy="20" r="2"></circle>
-              <circle cx="668" cy="88" r="1.8"></circle>
-              <circle cx="318" cy="144" r="2.4"></circle>
-              <circle cx="338" cy="156" r="2"></circle>
-              <circle cx="352" cy="170" r="1.8"></circle>
+            <!-- Subtle floating Mango Editor / terminal syntax motifs -->
+            <g fill="var(--mango-glyph)" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="600">
+              <text x="118" y="84">mg</text>
+              <text x="268" y="62">Ctrl+K</text>
+              <text x="470" y="96">:=</text>
+              <text x="690" y="70">{ LSP }</text>
+              <text x="860" y="92">22MB</text>
+              <text x="1220" y="76">CGO=0</text>
+              <text x="1340" y="106">&gt;_</text>
             </g>
-            </g>
+
+            <!-- Back horizon ridge -->
+            <path
+              fill="var(--mango-ridge-back)"
+              d="M0,152 C220,104 420,168 680,126 C920,88 1180,154 1440,108 L1440,210 L0,210 Z"
+            ></path>
+
+            <!-- Glowing Mango-gold contour line -->
+            <path
+              fill="none"
+              stroke="var(--mango-line)"
+              stroke-width="2"
+              d="M0,152 C220,104 420,168 680,126 C920,88 1180,154 1440,108"
+            ></path>
+
+            <!-- Mid ridge -->
+            <path
+              fill="var(--mango-ridge-mid)"
+              d="M0,174 C280,136 520,192 820,148 C1080,112 1260,176 1440,142 L1440,210 L0,210 Z"
+            ></path>
+
+            <!-- Subtle cyan accent contour -->
+            <path
+              fill="none"
+              stroke="var(--mango-line-soft)"
+              stroke-width="1.5"
+              d="M0,174 C280,136 520,192 820,148 C1080,112 1260,176 1440,142"
+            ></path>
+
+            <!-- Foreground transition into page body -->
+            <path
+              fill="var(--mango-ridge-fore)"
+              d="M0,194 C360,164 680,206 1040,174 C1240,156 1360,182 1440,170 L1440,210 L0,210 Z"
+            ></path>
           </svg>
         </div>
       </section>
@@ -1151,6 +1079,6 @@
     <!-- Subtle Toast -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="script.js?v=10"></script>
+    <script src="script.js?v=11"></script>
   </body>
 </html>

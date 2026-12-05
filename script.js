@@ -26,12 +26,12 @@
     var next = current === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     if (themeColorMeta) {
-      themeColorMeta.setAttribute("content", next === "light" ? "#fcfaf2" : "#1f1f28");
+      themeColorMeta.setAttribute("content", next === "light" ? "#f5f2ea" : "#19161d");
     }
     try {
       localStorage.setItem("theme", next);
     } catch (e) {}
-    showToast(next === "light" ? "Theme: Kanagawa Lotus (Light)" : "Theme: Kanagawa Wave (Dark)");
+    showToast(next === "light" ? "Theme: Mango Sunlit Parchment (Light)" : "Theme: Mango Midnight Dusk (Dark)");
   }
 
   if (themeToggle) {
@@ -448,7 +448,7 @@
     { group: "Role Lens", label: "View: AI-Native Engineer", sub: "lens", run: function () { setRoleLens("ai", false); } },
     { group: "Role Lens", label: "View: Full Stack Engineer", sub: "lens", run: function () { setRoleLens("fullstack", false); } },
     { group: "Role Lens", label: "View: SDET / Quality Engineer", sub: "lens", run: function () { setRoleLens("sdet", false); } },
-    { group: "Actions", label: "Toggle Theme (Kanagawa Wave / Lotus)", sub: "theme", run: toggleTheme },
+    { group: "Actions", label: "Toggle Theme (Mango Midnight Dusk / Sunlit Parchment)", sub: "theme", run: toggleTheme },
     { group: "Actions", label: "Replay Cinematic Intro", sub: "hype", run: function () { openIntro(false); } },
     { group: "Actions", label: "Copy Email Address", sub: "vargamarklevente@gmail.com", run: copyEmail },
     { group: "Actions", label: "Open LinkedIn Profile", sub: "external", run: function () { window.open("https://www.linkedin.com/in/markleventevarga/", "_blank", "noopener,noreferrer"); } },

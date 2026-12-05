@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Mark Levente Varga — Modern Portfolio (Kanagawa Wave & Lotus)
+   Mark Levente Varga — Modern Portfolio (Mango Midnight Dusk & Sunlit Parchment)
    ========================================================================== */
 
 :root {
@@ -7,97 +7,97 @@
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Kanagawa Wave (Dark — Default) */
-  --bg: #1f1f28;
-  --bg-alt: #16161d;
-  --surface: #2a2a37;
-  --surface-hover: #363646;
-  --border: rgba(220, 215, 186, 0.12);
-  --border-strong: rgba(220, 215, 186, 0.24);
-  --text: #dcd7ba;
-  --text-muted: #9e9b8f;
-  --text-soft: #c8c093;
-  --accent: #7e9cd8;
-  --accent-strong: #7fb4ca;
-  --accent-soft: rgba(126, 156, 216, 0.14);
-  --accent-border: rgba(126, 156, 216, 0.34);
+  /* Mango Midnight Dusk (Dark — Default) */
+  --bg: #19161d;
+  --bg-alt: #131017;
+  --surface: #231e29;
+  --surface-hover: #2c2636;
+  --border: rgba(237, 230, 220, 0.11);
+  --border-strong: rgba(237, 230, 220, 0.22);
+  --text: #ede6dc;
+  --text-muted: #9d93a5;
+  --text-soft: #d6cfc7;
+  --accent: #f2a65a;
+  --accent-strong: #e8b885;
+  --accent-soft: rgba(242, 166, 90, 0.14);
+  --accent-border: rgba(242, 166, 90, 0.36);
 
-  /* Kanagawa Semantic Accents */
-  --violet: #957fb8;
-  --violet-soft: rgba(149, 127, 184, 0.15);
-  --violet-border: rgba(149, 127, 184, 0.36);
-  --yellow: #e6c384;
-  --yellow-soft: rgba(230, 195, 132, 0.14);
-  --yellow-border: rgba(230, 195, 132, 0.34);
-  --green: #98bb6c;
-  --green-soft: rgba(152, 187, 108, 0.14);
-  --green-border: rgba(152, 187, 108, 0.34);
+  /* Mango Midnight Dusk Semantic Accents */
+  --violet: #e07a5f;
+  --violet-soft: rgba(224, 122, 95, 0.15);
+  --violet-border: rgba(224, 122, 95, 0.36);
+  --yellow: #f2a65a;
+  --yellow-soft: rgba(242, 166, 90, 0.14);
+  --yellow-border: rgba(242, 166, 90, 0.36);
+  --green: #8ab17d;
+  --green-soft: rgba(138, 177, 125, 0.14);
+  --green-border: rgba(138, 177, 125, 0.36);
 
-  --nav-bg: rgba(31, 31, 40, 0.88);
-  --shadow: 0 12px 32px -12px rgba(13, 13, 18, 0.72);
-  --status-dot: #98bb6c;
-  --status-ring: rgba(152, 187, 108, 0.22);
-  --chip-bg: #1f1f28;
-  --btn-primary-text: #16161d;
-  --spotlight: rgba(126, 156, 216, 0.12);
-  --hokusai-sun: rgba(230, 195, 132, 0.18);
-  --hokusai-fuji: #2d4f67;
-  --hokusai-snow: #dcd7ba;
-  --hokusai-swell-back: rgba(34, 50, 73, 0.65);
-  --hokusai-wave-body: #253b59;
-  --hokusai-wave-fore: #1b2c45;
-  --hokusai-stripe: rgba(126, 156, 216, 0.45);
-  --hokusai-stripe-soft: rgba(127, 180, 202, 0.28);
-  --hokusai-foam: #dcd7ba;
-  --hokusai-foam-soft: rgba(220, 215, 186, 0.65);
+  --nav-bg: rgba(25, 22, 29, 0.9);
+  --shadow: 0 12px 32px -12px rgba(10, 8, 14, 0.78);
+  --status-dot: #8ab17d;
+  --status-ring: rgba(138, 177, 125, 0.24);
+  --chip-bg: #19161d;
+  --btn-primary-text: #19161d;
+  --spotlight: rgba(242, 166, 90, 0.11);
+
+  /* Mango Sunset & Terminal Horizon Divider */
+  --mango-sun: rgba(242, 166, 90, 0.22);
+  --mango-sun-core: rgba(242, 166, 90, 0.42);
+  --mango-ridge-back: #26202d;
+  --mango-ridge-mid: #2f2638;
+  --mango-ridge-fore: #19161d;
+  --mango-line: rgba(242, 166, 90, 0.45);
+  --mango-line-soft: rgba(114, 193, 214, 0.3);
+  --mango-glyph: rgba(242, 166, 90, 0.36);
 }
 
 [data-theme="light"] {
   color-scheme: light;
   color-scheme: only light;
-  /* Kanagawa Lotus (Light — bright, airy washi paper) */
-  --bg: #fcfaf2;
-  --bg-alt: #f5f1e3;
-  --surface: #ffffff;
-  --surface-hover: #f7f4e9;
-  --border: rgba(67, 67, 108, 0.12);
-  --border-strong: rgba(67, 67, 108, 0.22);
-  --text: #2a2a37;
-  --text-muted: #5f5e70;
-  --text-soft: #43436c;
-  --accent: #4d699b;
-  --accent-strong: #3a5482;
-  --accent-soft: rgba(77, 105, 155, 0.09);
-  --accent-border: rgba(77, 105, 155, 0.26);
+  /* Mango Sunlit Parchment (Light — warm, crisp paper) */
+  --bg: #f5f2ea;
+  --bg-alt: #ece7db;
+  --surface: #faf8f2;
+  --surface-hover: #efeae0;
+  --border: rgba(28, 27, 24, 0.11);
+  --border-strong: rgba(28, 27, 24, 0.22);
+  --text: #1c1b18;
+  --text-muted: #69645a;
+  --text-soft: #2e2c27;
+  --accent: #c2410c;
+  --accent-strong: #9a3412;
+  --accent-soft: rgba(194, 65, 12, 0.1);
+  --accent-border: rgba(194, 65, 12, 0.3);
 
-  /* Kanagawa Lotus Semantic Accents */
-  --violet: #624c83;
-  --violet-soft: rgba(98, 76, 131, 0.1);
-  --violet-border: rgba(98, 76, 131, 0.28);
-  --yellow: #9a6b1f;
-  --yellow-soft: rgba(154, 107, 31, 0.1);
-  --yellow-border: rgba(154, 107, 31, 0.28);
-  --green: #5b773c;
-  --green-soft: rgba(91, 119, 60, 0.1);
-  --green-border: rgba(91, 119, 60, 0.28);
+  /* Mango Sunlit Parchment Semantic Accents */
+  --violet: #0e7490;
+  --violet-soft: rgba(14, 116, 144, 0.1);
+  --violet-border: rgba(14, 116, 144, 0.28);
+  --yellow: #b45309;
+  --yellow-soft: rgba(180, 83, 9, 0.1);
+  --yellow-border: rgba(180, 83, 9, 0.28);
+  --green: #365314;
+  --green-soft: rgba(54, 83, 20, 0.1);
+  --green-border: rgba(54, 83, 20, 0.28);
 
-  --nav-bg: rgba(252, 250, 242, 0.94);
-  --shadow: 0 10px 28px -12px rgba(67, 67, 108, 0.12);
-  --status-dot: #6f894e;
-  --status-ring: rgba(111, 137, 78, 0.22);
-  --chip-bg: #f3efe0;
-  --btn-primary-text: #ffffff;
-  --spotlight: rgba(77, 105, 155, 0.08);
-  --hokusai-sun: rgba(204, 109, 0, 0.14);
-  --hokusai-fuji: #4d699b;
-  --hokusai-snow: #ffffff;
-  --hokusai-swell-back: rgba(77, 105, 155, 0.24);
-  --hokusai-wave-body: #365280;
-  --hokusai-wave-fore: #253b5e;
-  --hokusai-stripe: rgba(199, 215, 224, 0.55);
-  --hokusai-stripe-soft: rgba(199, 215, 224, 0.32);
-  --hokusai-foam: #fffdf5;
-  --hokusai-foam-soft: rgba(255, 253, 245, 0.85);
+  --nav-bg: rgba(245, 242, 234, 0.94);
+  --shadow: 0 10px 28px -12px rgba(28, 27, 24, 0.12);
+  --status-dot: #365314;
+  --status-ring: rgba(54, 83, 20, 0.22);
+  --chip-bg: #eae5d9;
+  --btn-primary-text: #faf8f2;
+  --spotlight: rgba(194, 65, 12, 0.08);
+
+  /* Mango Sunset & Terminal Horizon Divider */
+  --mango-sun: rgba(194, 65, 12, 0.14);
+  --mango-sun-core: rgba(242, 166, 90, 0.35);
+  --mango-ridge-back: #e2ddd0;
+  --mango-ridge-mid: #d6cfc0;
+  --mango-ridge-fore: #f5f2ea;
+  --mango-line: rgba(194, 65, 12, 0.45);
+  --mango-line-soft: rgba(14, 116, 144, 0.3);
+  --mango-glyph: rgba(194, 65, 12, 0.35);
 }
 
 /* ---------- Reset & Base ---------- */

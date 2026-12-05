@@ -106,7 +106,7 @@
 
   var LENS_CONTENT = {
     all: {
-      role: "Senior Software Engineer · AI-Native · Full Stack · Quality Engineering",
+      role: "Senior Software Engineer · Creator of Mango Editor · AI-Native · Full Stack",
       summary:
         '6+ years designing, modernizing, and testing enterprise web applications across <strong>healthcare, insurance, aviation, digital signing, and telecom</strong>. Specialized in <strong>TypeScript, React, Node.js, and C#/.NET</strong>—combining deep frontend architecture, Playwright test engineering, and disciplined <strong>agentic AI workflows</strong> to ship high-reliability systems faster.'
     },

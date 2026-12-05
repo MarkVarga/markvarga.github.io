@@ -1259,13 +1259,13 @@ main[data-active-lens]:not([data-active-lens="all"]) .chip-list span.lens-match 
   color: var(--btn-primary-text);
 }
 
-/* ---------- Entry Choice & Cinematic Hype Intro ---------- */
+/* ---------- Entry Choice & Cinematic Hype Intro (Mango Midnight Dusk) ---------- */
 .intro-overlay {
   position: fixed;
   inset: 0;
   z-index: 500;
-  background: #13131a;
-  color: #dcd7ba;
+  background: #131017;
+  color: #ede6dc;
   display: grid;
   place-items: center;
   padding: 1.5rem;
@@ -1289,8 +1289,8 @@ main[data-active-lens]:not([data-active-lens="all"]) .chip-list span.lens-match 
   position: absolute;
   inset: -20%;
   background:
-    radial-gradient(45% 45% at 50% 42%, rgba(126, 156, 216, 0.16), transparent 68%),
-    radial-gradient(35% 35% at 68% 62%, rgba(149, 127, 184, 0.14), transparent 70%);
+    radial-gradient(45% 45% at 50% 42%, rgba(242, 166, 90, 0.17), transparent 68%),
+    radial-gradient(35% 35% at 68% 62%, rgba(224, 122, 95, 0.15), transparent 70%);
   pointer-events: none;
   transition: transform 1.2s ease, opacity 0.8s ease;
 }
@@ -1304,7 +1304,7 @@ main[data-active-lens]:not([data-active-lens="all"]) .chip-list span.lens-match 
   left: 0;
   right: 0;
   height: 0;
-  background: #0a0a0f;
+  background: #0d0a10;
   z-index: 2;
   transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
@@ -1345,30 +1345,30 @@ main[data-active-lens]:not([data-active-lens="all"]) .chip-list span.lens-match 
   font-weight: 600;
   padding: 0.42rem 0.8rem;
   border-radius: 999px;
-  color: #c8c093;
-  background: rgba(31, 31, 40, 0.75);
-  border: 1px solid rgba(220, 215, 186, 0.18);
+  color: #d6cfc7;
+  background: rgba(25, 22, 29, 0.78);
+  border: 1px solid rgba(237, 230, 220, 0.16);
   backdrop-filter: blur(8px);
   transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
 
 .intro-ctrl-btn:hover {
-  color: #dcd7ba;
-  border-color: rgba(126, 156, 216, 0.5);
-  background: rgba(42, 42, 55, 0.9);
+  color: #ede6dc;
+  border-color: rgba(242, 166, 90, 0.52);
+  background: rgba(35, 30, 41, 0.92);
 }
 
 .sound-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #727169;
+  background: #6c6375;
   transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .intro-ctrl-btn[aria-pressed="true"] .sound-dot {
-  background: #98bb6c;
-  box-shadow: 0 0 0 4px rgba(152, 187, 108, 0.22);
+  background: #8ab17d;
+  box-shadow: 0 0 0 4px rgba(138, 177, 125, 0.24);
 }
 
 /* Stage 1: Entry Choice */
@@ -1380,9 +1380,9 @@ main[data-active-lens]:not([data-active-lens="all"]) .chip-list span.lens-match 
   text-align: center;
   padding: 2.25rem 1.75rem;
   border-radius: 22px;
-  background: rgba(31, 31, 40, 0.76);
-  border: 1px solid rgba(220, 215, 186, 0.14);
-  box-shadow: 0 24px 64px -18px rgba(0, 0, 0, 0.75);
+  background: rgba(25, 22, 29, 0.82);
+  border: 1px solid rgba(237, 230, 220, 0.14);
+  box-shadow: 0 24px 64px -18px rgba(0, 0, 0, 0.78);
   backdrop-filter: blur(14px);
   animation: introFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -1401,9 +1401,9 @@ main[data-active-lens]:not([data-active-lens="all"]) .chip-list span.lens-match 
   font-family: var(--font-mono);
   font-size: 1rem;
   font-weight: 700;
-  color: #7e9cd8;
-  background: rgba(126, 156, 216, 0.14);
-  border: 1px solid rgba(126, 156, 216, 0.36);
+  color: #f2a65a;
+  background: rgba(242, 166, 90, 0.14);
+  border: 1px solid rgba(242, 166, 90, 0.38);
 }
 
 .intro-eyebrow {
@@ -1412,7 +1412,7 @@ main[data-active-lens]:not([data-active-lens="all"]) .chip-list span.lens-match 
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #7e9cd8;
+  color: #f2a65a;
   margin-bottom: 0.65rem;
 }
 
@@ -1421,13 +1421,13 @@ main[data-active-lens]:not([data-active-lens="all"]) .chip-list span.lens-match 
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.15;
-  color: #dcd7ba;
+  color: #ede6dc;
   margin-bottom: 0.75rem;
 }
 
 .intro-desc {
   font-size: 0.96rem;
-  color: #9e9b8f;
+  color: #9d93a5;
   max-width: 38ch;
   margin: 0 auto 1.75rem;
 }
@@ -1440,38 +1440,38 @@ main[data-active-lens]:not([data-active-lens="all"]) .chip-list span.lens-match 
 }
 
 .intro-hype-btn {
-  background: linear-gradient(135deg, #7e9cd8, #957fb8);
-  color: #13131a;
-  box-shadow: 0 8px 28px -6px rgba(126, 156, 216, 0.5);
+  background: linear-gradient(135deg, #f2a65a, #e07a5f);
+  color: #19161d;
+  box-shadow: 0 8px 28px -6px rgba(242, 166, 90, 0.48);
 }
 
 .intro-hype-btn:hover {
-  background: linear-gradient(135deg, #7fb4ca, #a38cc9);
-  color: #13131a;
+  background: linear-gradient(135deg, #f6b672, #e88a70);
+  color: #19161d;
 }
 
 .intro-choice .btn-secondary {
-  background: rgba(42, 42, 55, 0.9);
-  color: #dcd7ba;
-  border-color: rgba(220, 215, 186, 0.22);
+  background: rgba(35, 30, 41, 0.92);
+  color: #ede6dc;
+  border-color: rgba(237, 230, 220, 0.2);
 }
 
 .intro-choice .btn-secondary:hover {
-  background: #363646;
-  border-color: rgba(126, 156, 216, 0.45);
+  background: #2c2636;
+  border-color: rgba(242, 166, 90, 0.48);
 }
 
 .intro-kbd-hint {
   margin-top: 1.35rem;
   font-size: 0.76rem;
-  color: #727169;
+  color: #7c7285;
 }
 
 .intro-kbd-hint kbd,
 .cinema-tap-hint kbd {
-  background: rgba(42, 42, 55, 0.9);
-  border-color: rgba(220, 215, 186, 0.2);
-  color: #c8c093;
+  background: rgba(35, 30, 41, 0.92);
+  border-color: rgba(237, 230, 220, 0.2);
+  color: #d6cfc7;
 }
 
 /* Stage 2: Movie-Trailer Hype Beats */
@@ -1523,19 +1523,19 @@ main[data-active-lens]:not([data-active-lens="all"]) .chip-list span.lens-match 
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #7e9cd8;
+  color: #f2a65a;
   margin-bottom: 0.9rem;
 }
 
-.kicker-violet { color: #957fb8; }
-.kicker-green { color: #98bb6c; }
+.kicker-violet { color: #e07a5f; }
+.kicker-green { color: #8ab17d; }
 
 .beat-title {
   font-size: clamp(2rem, 6.2vw, 4.1rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.12;
-  color: #dcd7ba;
+  color: #ede6dc;
 }
 
 .beat-track {
@@ -1545,11 +1545,11 @@ main[data-active-lens]:not([data-active-lens="all"]) .chip-list span.lens-match 
 }
 
 .beat-muted {
-  color: #9e9b8f;
+  color: #9d93a5;
 }
 
 .beat-accent {
-  background: linear-gradient(90deg, #7e9cd8, #957fb8, #7fb4ca);
+  background: linear-gradient(90deg, #f2a65a, #e07a5f, #e8b885);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1567,8 +1567,8 @@ main[data-active-lens]:not([data-active-lens="all"]) .chip-list span.lens-match 
 .slam-item {
   min-width: 0;
   overflow: hidden;
-  background: rgba(42, 42, 55, 0.72);
-  border: 1px solid rgba(220, 215, 186, 0.16);
+  background: rgba(35, 30, 41, 0.78);
+  border: 1px solid rgba(237, 230, 220, 0.14);
   border-radius: 16px;
   padding: 1.35rem 1rem;
   display: flex;
@@ -1591,7 +1591,7 @@ main[data-active-lens]:not([data-active-lens="all"]) .chip-list span.lens-match 
   font-size: clamp(1.35rem, 3.6vw, 2.25rem);
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #7e9cd8;
+  color: #72c1d6;
   line-height: 1.15;
   overflow-wrap: break-word;
 }
@@ -1601,7 +1601,7 @@ main[data-active-lens]:not([data-active-lens="all"]) .chip-list span.lens-match 
   font-size: clamp(0.68rem, 1.6vw, 0.78rem);
   font-weight: 600;
   letter-spacing: 0.1em;
-  color: #c8c093;
+  color: #d6cfc7;
 }
 
 /* Final title card */
@@ -1610,8 +1610,8 @@ main[data-active-lens]:not([data-active-lens="all"]) .chip-list span.lens-match 
   font-weight: 800;
   letter-spacing: 0.03em;
   line-height: 1.1;
-  color: #dcd7ba;
-  text-shadow: 0 0 40px rgba(126, 156, 216, 0.35);
+  color: #ede6dc;
+  text-shadow: 0 0 40px rgba(242, 166, 90, 0.35);
   max-width: 100%;
   overflow-wrap: break-word;
 }
@@ -1620,7 +1620,7 @@ main[data-active-lens]:not([data-active-lens="all"]) .chip-list span.lens-match 
   margin-top: 1rem;
   font-family: var(--font-mono);
   font-size: clamp(0.78rem, 1.8vw, 1rem);
-  color: #7fb4ca;
+  color: #f2a65a;
   letter-spacing: 0.04em;
 }
 
@@ -1630,7 +1630,7 @@ main[data-active-lens]:not([data-active-lens="all"]) .chip-list span.lens-match 
   left: 50%;
   transform: translateX(-50%);
   font-size: 0.76rem;
-  color: #727169;
+  color: #7c7285;
   white-space: nowrap;
   z-index: 4;
 }
@@ -1641,14 +1641,14 @@ main[data-active-lens]:not([data-active-lens="all"]) .chip-list span.lens-match 
   right: 0;
   bottom: 44px;
   height: 3px;
-  background: rgba(220, 215, 186, 0.12);
+  background: rgba(237, 230, 220, 0.12);
   z-index: 5;
 }
 
 .cinema-progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #7e9cd8, #957fb8, #98bb6c);
+  background: linear-gradient(90deg, #f2a65a, #e07a5f, #8ab17d);
   transition: width 0.25s linear;
 }
 

@@ -36,7 +36,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="styles.css?v=11" />
+    <link rel="stylesheet" href="styles.css?v=12" />
     <script>
       (function () {
         try {
@@ -176,6 +176,7 @@
         <nav class="nav-links" id="nav-links" aria-label="Primary">
           <a href="#focus">Focus</a>
           <a href="#experience">Experience</a>
+          <a href="#projects">Open Source</a>
           <a href="#ai-practice">AI Practice</a>
           <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
@@ -763,6 +764,99 @@
         </div>
       </section>
 
+      <!-- Featured Open Source -->
+      <section class="section section-alt" id="projects">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">Featured Open Source</p>
+            <h2>Mango Editor (<code>mg</code>)</h2>
+            <p class="section-sub">
+              A fast, zero-modal terminal IDE built in pure Go (<code>CGO_ENABLED=0</code>) — ~22 MB RAM,
+              ~11 MB static binary, instant startup, full LSP intelligence, and a live <code>Ctrl+K</code>
+              Which-Key menu.
+            </p>
+          </div>
+
+          <article class="project-showcase spotlight reveal" data-lens-tags="all fullstack ai sdet">
+            <div class="project-media">
+              <img
+                src="images/mango-preview.png"
+                alt="Mango Editor — Midnight Dusk (Dark) and Sunlit Parchment (Light) themes"
+                loading="lazy"
+              />
+              <div class="project-media-tabs">
+                <button type="button" class="project-media-btn is-active" data-mango-media="images/mango-preview.png">
+                  Dark / Light Themes
+                </button>
+                <button type="button" class="project-media-btn" data-mango-media="images/mango-demo.gif">
+                  ▶ Watch Interactive Demo
+                </button>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-kicker">
+                <span class="practice-badge badge-yellow">v0.3.0 · Pure Go</span>
+                <span class="project-stats">~22 MB RAM · 11 MB binary · Linux / macOS / Windows</span>
+              </div>
+
+              <h3>IDE ergonomics without Electron's memory tax</h3>
+              <p class="project-lead">
+                Applies React/Elm unidirectional state architecture (Bubble Tea v2) to build a
+                keyboard-first terminal editor with familiar shortcuts (<code>Ctrl+S/Z/Y/C/X/V</code>)
+                and zero modal-editor friction.
+              </p>
+
+              <ul class="impact-list">
+                <li data-lens-tags="fullstack ai">
+                  <strong>Jump Mode (<code>Ctrl+K j</code>):</strong> 2-letter home-row labels on
+                  every visible word — append <code>j</code> to jump or <code>s</code> to select
+                  inclusively through the end of the target word with live preview.
+                </li>
+                <li data-lens-tags="fullstack sdet">
+                  <strong>Multi-Server LSP Client:</strong> completion with snippets, hover,
+                  go-to-definition, find references, rename, code actions, document formatting, and
+                  Spacemacs-style diagnostics navigation.
+                </li>
+                <li data-lens-tags="fullstack sdet">
+                  <strong>Safety &amp; Polish:</strong> crash-safe atomic saves, external disk-change
+                  detection, split panes, fuzzy Quick Open, project search, and custom Dark/Light
+                  themes.
+                </li>
+              </ul>
+
+              <div class="tag-row">
+                <span data-lens-tags="fullstack">Go (Golang)</span>
+                <span data-lens-tags="fullstack">Bubble Tea v2</span>
+                <span data-lens-tags="fullstack sdet">LSP (JSON-RPC)</span>
+                <span data-lens-tags="fullstack sdet">CGO_ENABLED=0</span>
+                <span data-lens-tags="fullstack">Cross-Platform CLI</span>
+                <span data-lens-tags="ai">Agentic Workflow</span>
+              </div>
+
+              <div class="project-actions">
+                <a
+                  class="btn btn-primary"
+                  href="https://github.com/MarkVarga/mango-editor"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View on GitHub
+                </a>
+                <a
+                  class="btn btn-secondary"
+                  href="https://github.com/MarkVarga/mango-editor/releases/tag/v0.3.0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Download v0.3.0
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <!-- AI Engineering Practice + Interactive Agent Harness Visualizer -->
       <section class="section" id="ai-practice">
         <div class="container">
@@ -901,6 +995,7 @@
             <div class="skill-group spotlight reveal" data-lens-tags="fullstack">
               <h3>Backend &amp; Databases</h3>
               <div class="chip-list">
+                <span data-lens-tags="fullstack ai">Go (Golang)</span>
                 <span data-lens-tags="fullstack ai">Node.js</span>
                 <span data-lens-tags="fullstack">Express.js</span>
                 <span data-lens-tags="fullstack sdet">C# / .NET</span>
@@ -1056,6 +1151,6 @@
     <!-- Subtle Toast -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="script.js?v=9"></script>
+    <script src="script.js?v=10"></script>
   </body>
 </html>

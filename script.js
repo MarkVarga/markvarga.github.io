@@ -440,6 +440,7 @@
   var COMMANDS = [
     { group: "Navigate", label: "Core Pillars", sub: "#focus", run: function () { jumpTo("#focus"); } },
     { group: "Navigate", label: "Professional Experience", sub: "#experience", run: function () { jumpTo("#experience"); } },
+    { group: "Navigate", label: "Featured Open Source — Mango Editor", sub: "#projects", run: function () { jumpTo("#projects"); } },
     { group: "Navigate", label: "Interactive AI Harness", sub: "#ai-practice", run: function () { jumpTo("#ai-practice"); } },
     { group: "Navigate", label: "Technical Stack & Education", sub: "#skills", run: function () { jumpTo("#skills"); } },
     { group: "Navigate", label: "Contact", sub: "#contact", run: function () { jumpTo("#contact"); } },
@@ -451,8 +452,22 @@
     { group: "Actions", label: "Replay Cinematic Intro", sub: "hype", run: function () { openIntro(false); } },
     { group: "Actions", label: "Copy Email Address", sub: "vargamarklevente@gmail.com", run: copyEmail },
     { group: "Actions", label: "Open LinkedIn Profile", sub: "external", run: function () { window.open("https://www.linkedin.com/in/markleventevarga/", "_blank", "noopener,noreferrer"); } },
-    { group: "Actions", label: "Open GitHub Profile", sub: "external", run: function () { window.open("https://github.com/MarkVarga", "_blank", "noopener,noreferrer"); } }
+    { group: "Actions", label: "Open GitHub Profile", sub: "external", run: function () { window.open("https://github.com/MarkVarga", "_blank", "noopener,noreferrer"); } },
+    { group: "Actions", label: "Open Mango Editor on GitHub", sub: "external", run: function () { window.open("https://github.com/MarkVarga/mango-editor", "_blank", "noopener,noreferrer"); } }
   ];
+
+  // Toggle Mango preview image vs interactive demo GIF
+  var mangoMediaBtns = document.querySelectorAll("[data-mango-media]");
+  var mangoImg = document.querySelector(".project-media img");
+  if (mangoMediaBtns.length && mangoImg) {
+    mangoMediaBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var src = btn.getAttribute("data-mango-media");
+        if (src) mangoImg.setAttribute("src", src);
+        mangoMediaBtns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+      });
+    });
+  }
 
   function jumpTo(selector) {
     var target = document.querySelector(selector);

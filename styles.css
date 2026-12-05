@@ -2118,3 +2118,102 @@ main[data-active-lens]:not([data-active-lens="all"]) .chip-list span.lens-match 
     padding: 0 0.5rem;
   }
 }
+
+/* ==========================================================================
+   Featured Open Source — Mango Editor Showcase
+   ========================================================================== */
+.project-showcase {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.75rem;
+  box-shadow: var(--shadow);
+}
+
+.project-media {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.project-media img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  display: block;
+}
+
+.project-media-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.project-media-btn {
+  appearance: none;
+  background: var(--chip-bg);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.project-media-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.project-media-btn.is-active {
+  background: var(--yellow-soft);
+  color: var(--yellow);
+  border-color: var(--yellow-border);
+}
+
+.project-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+
+.project-stats {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.project-body h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.55rem;
+}
+
+.project-lead {
+  color: var(--text-soft);
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.project-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 960px) {
+  .project-showcase {
+    grid-template-columns: 1fr;
+    padding: 1.25rem;
+  }
+}

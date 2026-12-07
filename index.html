@@ -36,7 +36,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="styles.css?v=14" />
+    <link rel="stylesheet" href="styles.css?v=15" />
     <script>
       (function () {
         try {
@@ -339,56 +339,171 @@
           </div>
         </div>
 
-        <!-- Mango Editor Sunset & Terminal Horizon SVG -->
+        <!-- Budapest Chain Bridge & Rio Cristo Redentor — Mango Sunset Horizon SVG -->
         <div class="wave-divider" aria-hidden="true">
-          <svg viewBox="0 0 1440 210" preserveAspectRatio="xMidYMax slice">
-            <!-- Mango sunset glow -->
-            <circle cx="1060" cy="112" r="74" fill="var(--mango-sun)"></circle>
-            <circle cx="1060" cy="112" r="42" fill="var(--mango-sun-core)"></circle>
+          <svg viewBox="0 0 1440 245" preserveAspectRatio="xMidYMax slice">
+            <defs>
+              <radialGradient id="rio-sunset-glow" cx="975" cy="96" r="195" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="var(--mango-sky-glow)" />
+                <stop offset="55%" stop-color="var(--mango-sky-glow-soft)" />
+                <stop offset="100%" stop-color="transparent" />
+              </radialGradient>
+              <radialGradient id="budapest-dusk-glow" cx="510" cy="156" r="245" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="var(--mango-sky-glow)" />
+                <stop offset="60%" stop-color="var(--mango-sky-glow-soft)" />
+                <stop offset="100%" stop-color="transparent" />
+              </radialGradient>
+            </defs>
 
-            <!-- Subtle floating Mango Editor / terminal syntax motifs -->
-            <g fill="var(--mango-glyph)" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="600">
-              <text x="118" y="84">mg</text>
-              <text x="268" y="62">Ctrl+K</text>
-              <text x="470" y="96">:=</text>
-              <text x="690" y="70">{ LSP }</text>
-              <text x="860" y="92">22MB</text>
-              <text x="1220" y="76">CGO=0</text>
-              <text x="1340" y="106">&gt;_</text>
+            <!-- Atmospheric dusk glow behind both landmarks -->
+            <ellipse cx="510" cy="156" rx="245" ry="110" fill="url(#budapest-dusk-glow)"></ellipse>
+            <circle cx="975" cy="96" r="195" fill="url(#rio-sunset-glow)"></circle>
+
+            <!-- Subtle twilight stars (visible in dark mode) -->
+            <g fill="var(--mango-star)">
+              <circle cx="192" cy="34" r="1.2"></circle>
+              <circle cx="436" cy="28" r="1.4"></circle>
+              <circle cx="648" cy="40" r="1.1"></circle>
+              <circle cx="842" cy="26" r="1.3"></circle>
+              <circle cx="1142" cy="38" r="1.2"></circle>
+              <circle cx="1324" cy="30" r="1.4"></circle>
             </g>
 
-            <!-- Back horizon ridge -->
+            <!-- Mango sunset disc framing Cristo Redentor -->
+            <circle cx="975" cy="96" r="78" fill="var(--mango-sun)"></circle>
+            <circle cx="975" cy="96" r="46" fill="var(--mango-sun-core)"></circle>
+
+            <!-- Back horizon: Buda Hills (left) → Corcovado & Sugarloaf (right) -->
             <path
               fill="var(--mango-ridge-back)"
-              d="M0,152 C220,104 420,168 680,126 C920,88 1180,154 1440,108 L1440,210 L0,210 Z"
+              d="M0,158 C85,134 155,126 235,148 C275,159 310,174 370,178 L815,178 C875,172 918,136 954,118 L996,118 C1034,136 1072,168 1126,174 C1160,176 1180,126 1218,126 C1256,126 1280,166 1324,174 C1368,180 1405,162 1440,154 L1440,245 L0,245 Z"
             ></path>
 
-            <!-- Glowing Mango-gold contour line -->
+            <!-- Glowing Mango-gold horizon ridge contour -->
             <path
               fill="none"
               stroke="var(--mango-line)"
-              stroke-width="2"
-              d="M0,152 C220,104 420,168 680,126 C920,88 1180,154 1440,108"
+              stroke-width="1.8"
+              d="M0,158 C85,134 155,126 235,148 C275,159 310,174 370,178 L815,178 C875,172 918,136 954,118 L996,118 C1034,136 1072,168 1126,174 C1160,176 1180,126 1218,126 C1256,126 1280,166 1324,174 C1368,180 1405,162 1440,154"
             ></path>
 
-            <!-- Mid ridge -->
+            <!-- Cristo Redentor (Rio de Janeiro, Brazil) on Corcovado summit -->
+            <g class="landmark-cristo" stroke="var(--mango-landmark-stroke)" stroke-linejoin="round">
+              <!-- Tiered Art Deco Pedestal -->
+              <rect x="960" y="111" width="30" height="8" rx="1" fill="var(--mango-landmark-fill)" stroke-width="1.3"></rect>
+              <rect x="965" y="100" width="20" height="11" rx="1" fill="var(--mango-landmark-fill)" stroke-width="1.3"></rect>
+              <!-- Head -->
+              <ellipse cx="975" cy="48.5" rx="4.2" ry="5.2" fill="var(--mango-landmark-fill)" stroke-width="1.3"></ellipse>
+              <!-- Outstretched Arms & Draped Art Deco Robe -->
+              <path
+                fill="var(--mango-landmark-fill)"
+                stroke-width="1.4"
+                d="M937,56.5 L968,55.5 L971,54.5 L979,54.5 L982,55.5 L1013,56.5 L1013,59.5 C1000,61.5 989,63.5 982,66 L983.5,100 L966.5,100 L968,66 C961,63.5 950,61.5 937,59.5 Z"
+              ></path>
+              <!-- Subtle Art Deco vertical robe highlights -->
+              <g stroke="var(--mango-landmark-stroke)" stroke-width="0.9" opacity="0.55">
+                <line x1="972" y1="62" x2="971.5" y2="98"></line>
+                <line x1="975" y1="60" x2="975" y2="98"></line>
+                <line x1="978" y1="62" x2="978.5" y2="98"></line>
+              </g>
+            </g>
+
+            <!-- Széchenyi Chain Bridge (Budapest, Hungary) -->
+            <g class="landmark-chain-bridge">
+              <!-- Vertical suspender rods (left, center, and right spans) -->
+              <g stroke="var(--mango-bridge-rod)" stroke-width="1.15">
+                <!-- Left span -->
+                <line x1="308" y1="157" x2="308" y2="166"></line>
+                <line x1="332" y1="148" x2="332" y2="166"></line>
+                <line x1="356" y1="137" x2="356" y2="166"></line>
+                <line x1="380" y1="124" x2="380" y2="166"></line>
+                <!-- Center span -->
+                <line x1="432" y1="124" x2="432" y2="166"></line>
+                <line x1="452" y1="133" x2="452" y2="166"></line>
+                <line x1="472" y1="139" x2="472" y2="166"></line>
+                <line x1="492" y1="142" x2="492" y2="166"></line>
+                <line x1="510" y1="143" x2="510" y2="166"></line>
+                <line x1="528" y1="142" x2="528" y2="166"></line>
+                <line x1="548" y1="139" x2="548" y2="166"></line>
+                <line x1="568" y1="133" x2="568" y2="166"></line>
+                <line x1="588" y1="124" x2="588" y2="166"></line>
+                <!-- Right span -->
+                <line x1="640" y1="124" x2="640" y2="166"></line>
+                <line x1="664" y1="137" x2="664" y2="166"></line>
+                <line x1="688" y1="148" x2="688" y2="166"></line>
+                <line x1="712" y1="157" x2="712" y2="166"></line>
+              </g>
+
+              <!-- Double catenary suspension chains -->
+              <g fill="none" stroke="var(--mango-bridge-cable)" stroke-linecap="round">
+                <path stroke-width="2.2" d="M275,166 Q340,152 405,109 Q510,177 615,109 Q680,152 745,166"></path>
+                <path stroke-width="1.3" opacity="0.72" d="M275,169 Q340,156 405,114 Q510,182 615,114 Q680,156 745,169"></path>
+              </g>
+
+              <!-- Bridge deck & top railing -->
+              <rect x="265" y="166" width="490" height="5.5" fill="var(--mango-landmark-fill)" stroke="var(--mango-landmark-stroke)" stroke-width="1.1"></rect>
+
+              <!-- Left Triumphal-Arch Stone Pylon (x = 405) -->
+              <g>
+                <rect x="390" y="171.5" width="30" height="24" rx="1" fill="var(--mango-landmark-fill)" stroke="var(--mango-landmark-stroke)" stroke-width="1.2"></rect>
+                <rect x="393" y="113" width="24" height="58.5" fill="var(--mango-landmark-fill)" stroke="var(--mango-landmark-stroke)" stroke-width="1.3"></rect>
+                <rect x="390" y="108" width="30" height="5" rx="1" fill="var(--mango-landmark-fill)" stroke="var(--mango-landmark-stroke)" stroke-width="1.2"></rect>
+                <rect x="395" y="104" width="20" height="4" rx="1" fill="var(--mango-landmark-fill)" stroke="var(--mango-landmark-stroke)" stroke-width="1.1"></rect>
+                <!-- Arched portal opening -->
+                <path d="M399.5,166 L399.5,137 A5.5,5.5 0 0 1 410.5,137 L410.5,166 Z" fill="var(--mango-sun)" stroke="var(--mango-landmark-stroke)" stroke-width="1.1"></path>
+              </g>
+
+              <!-- Right Triumphal-Arch Stone Pylon (x = 615) -->
+              <g>
+                <rect x="600" y="171.5" width="30" height="24" rx="1" fill="var(--mango-landmark-fill)" stroke="var(--mango-landmark-stroke)" stroke-width="1.2"></rect>
+                <rect x="603" y="113" width="24" height="58.5" fill="var(--mango-landmark-fill)" stroke="var(--mango-landmark-stroke)" stroke-width="1.3"></rect>
+                <rect x="600" y="108" width="30" height="5" rx="1" fill="var(--mango-landmark-fill)" stroke="var(--mango-landmark-stroke)" stroke-width="1.2"></rect>
+                <rect x="605" y="104" width="20" height="4" rx="1" fill="var(--mango-landmark-fill)" stroke="var(--mango-landmark-stroke)" stroke-width="1.1"></rect>
+                <!-- Arched portal opening -->
+                <path d="M609.5,166 L609.5,137 A5.5,5.5 0 0 1 620.5,137 L620.5,166 Z" fill="var(--mango-sun)" stroke="var(--mango-landmark-stroke)" stroke-width="1.1"></path>
+              </g>
+
+              <!-- Warm Budapest evening bridge lights -->
+              <g fill="var(--mango-lamp)">
+                <circle cx="308" cy="166" r="1.6"></circle>
+                <circle cx="356" cy="166" r="1.6"></circle>
+                <circle cx="405" cy="122" r="1.8"></circle>
+                <circle cx="452" cy="166" r="1.6"></circle>
+                <circle cx="510" cy="166" r="1.9"></circle>
+                <circle cx="568" cy="166" r="1.6"></circle>
+                <circle cx="615" cy="122" r="1.8"></circle>
+                <circle cx="664" cy="166" r="1.6"></circle>
+                <circle cx="712" cy="166" r="1.6"></circle>
+              </g>
+            </g>
+
+            <!-- Mid water wave (Danube ↔ Atlantic ↔ Guanabara Bay) -->
             <path
               fill="var(--mango-ridge-mid)"
-              d="M0,174 C280,136 520,192 820,148 C1080,112 1260,176 1440,142 L1440,210 L0,210 Z"
+              d="M0,194 C240,178 460,206 720,192 C980,178 1220,204 1440,186 L1440,245 L0,245 Z"
             ></path>
 
-            <!-- Subtle cyan accent contour -->
+            <!-- Luminous cyan water contour -->
             <path
               fill="none"
               stroke="var(--mango-line-soft)"
-              stroke-width="1.5"
-              d="M0,174 C280,136 520,192 820,148 C1080,112 1260,176 1440,142"
+              stroke-width="1.8"
+              d="M0,194 C240,178 460,206 720,192 C980,178 1220,204 1440,186"
             ></path>
 
-            <!-- Foreground transition into page body -->
+            <!-- Subtle golden water reflections under bridge & sunset -->
+            <g stroke="var(--mango-line)" stroke-width="1.4" stroke-linecap="round" opacity="0.55">
+              <line x1="392" y1="204" x2="418" y2="204"></line>
+              <line x1="494" y1="208" x2="526" y2="208"></line>
+              <line x1="602" y1="204" x2="628" y2="204"></line>
+              <line x1="948" y1="198" x2="1002" y2="198"></line>
+              <line x1="960" y1="206" x2="990" y2="206"></line>
+            </g>
+
+            <!-- Foreground transition seamlessly into page body -->
             <path
               fill="var(--mango-ridge-fore)"
-              d="M0,194 C360,164 680,206 1040,174 C1240,156 1360,182 1440,170 L1440,210 L0,210 Z"
+              d="M0,220 C340,198 680,234 1040,208 C1240,194 1360,216 1440,204 L1440,245 L0,245 Z"
             ></path>
           </svg>
         </div>

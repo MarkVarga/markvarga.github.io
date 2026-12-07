@@ -41,15 +41,22 @@
   --btn-primary-text: #19161d;
   --spotlight: rgba(242, 166, 90, 0.11);
 
-  /* Mango Sunset & Terminal Horizon Divider */
-  --mango-sun: rgba(242, 166, 90, 0.22);
-  --mango-sun-core: rgba(242, 166, 90, 0.42);
-  --mango-ridge-back: #26202d;
-  --mango-ridge-mid: #2f2638;
+  /* Mango Sunset & Hungary–Brazil Horizon Divider */
+  --mango-sky-glow: rgba(242, 166, 90, 0.24);
+  --mango-sky-glow-soft: rgba(224, 122, 95, 0.14);
+  --mango-sun: rgba(242, 166, 90, 0.36);
+  --mango-sun-core: rgba(247, 189, 118, 0.82);
+  --mango-ridge-back: #2d253a;
+  --mango-ridge-mid: #3a2e4b;
   --mango-ridge-fore: #19161d;
-  --mango-line: rgba(242, 166, 90, 0.45);
-  --mango-line-soft: rgba(114, 193, 214, 0.3);
-  --mango-glyph: rgba(242, 166, 90, 0.36);
+  --mango-landmark-fill: #241c30;
+  --mango-landmark-stroke: rgba(242, 166, 90, 0.82);
+  --mango-bridge-cable: rgba(242, 166, 90, 0.88);
+  --mango-bridge-rod: rgba(242, 166, 90, 0.48);
+  --mango-lamp: #ffd28a;
+  --mango-line: rgba(242, 166, 90, 0.72);
+  --mango-line-soft: rgba(114, 193, 214, 0.56);
+  --mango-star: rgba(237, 230, 220, 0.45);
 }
 
 [data-theme="light"] {
@@ -89,15 +96,22 @@
   --btn-primary-text: #faf8f2;
   --spotlight: rgba(194, 65, 12, 0.08);
 
-  /* Mango Sunset & Terminal Horizon Divider */
-  --mango-sun: rgba(194, 65, 12, 0.14);
-  --mango-sun-core: rgba(242, 166, 90, 0.35);
-  --mango-ridge-back: #e2ddd0;
-  --mango-ridge-mid: #d6cfc0;
+  /* Mango Sunset & Hungary–Brazil Horizon Divider */
+  --mango-sky-glow: rgba(242, 166, 90, 0.24);
+  --mango-sky-glow-soft: rgba(194, 65, 12, 0.12);
+  --mango-sun: rgba(242, 166, 90, 0.34);
+  --mango-sun-core: rgba(234, 138, 60, 0.72);
+  --mango-ridge-back: #dfd8c8;
+  --mango-ridge-mid: #cfc6b2;
   --mango-ridge-fore: #f5f2ea;
-  --mango-line: rgba(194, 65, 12, 0.45);
-  --mango-line-soft: rgba(14, 116, 144, 0.3);
-  --mango-glyph: rgba(194, 65, 12, 0.35);
+  --mango-landmark-fill: #4f4238;
+  --mango-landmark-stroke: rgba(194, 65, 12, 0.75);
+  --mango-bridge-cable: rgba(154, 52, 18, 0.85);
+  --mango-bridge-rod: rgba(154, 52, 18, 0.45);
+  --mango-lamp: #f59e0b;
+  --mango-line: rgba(194, 65, 12, 0.62);
+  --mango-line-soft: rgba(14, 116, 144, 0.46);
+  --mango-star: transparent;
 }
 
 /* ---------- Reset & Base ---------- */
@@ -586,12 +600,12 @@ kbd {
   line-height: 1.4;
 }
 
-/* ---------- Hokusai Great Wave off Kanagawa Divider ---------- */
+/* ---------- Budapest ↔ Rio Horizon Divider ---------- */
 .wave-divider {
   margin-top: 2rem;
   width: 100%;
   aspect-ratio: 1440 / 245;
-  min-height: 105px;
+  min-height: 118px;
   overflow: hidden;
   line-height: 0;
   border-bottom: 1px solid var(--border);
@@ -601,28 +615,6 @@ kbd {
   width: 100%;
   height: 100%;
   display: block;
-}
-
-.hokusai-sun { fill: var(--hokusai-sun); }
-.hokusai-fuji { fill: var(--hokusai-fuji); }
-.hokusai-snow { fill: var(--hokusai-snow); }
-.hokusai-swell-back { fill: var(--hokusai-swell-back); }
-.hokusai-wave-body { fill: var(--hokusai-wave-body); }
-.hokusai-wave-fore { fill: var(--hokusai-wave-fore); }
-.hokusai-foam { fill: var(--hokusai-foam); }
-.hokusai-foam-soft { fill: var(--hokusai-foam-soft); }
-.hokusai-spray { fill: var(--hokusai-foam); opacity: 0.85; }
-
-.hokusai-stripe {
-  stroke: var(--hokusai-stripe);
-  stroke-width: 3.5;
-  stroke-linecap: round;
-}
-
-.hokusai-stripe-soft {
-  stroke: var(--hokusai-stripe-soft);
-  stroke-width: 2.5;
-  stroke-linecap: round;
 }
 
 /* ---------- Role Lens Filtering & Emphasis ---------- */

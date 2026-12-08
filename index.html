@@ -814,9 +814,9 @@
             <p class="eyebrow">Featured Open Source</p>
             <h2>Mango Editor (<code>mg</code>)</h2>
             <p class="section-sub">
-              A fast, zero-modal terminal IDE built in pure Go (<code>CGO_ENABLED=0</code>) — ~22 MB RAM,
-              ~11 MB static binary, instant startup, full LSP intelligence, and a live <code>Ctrl+K</code>
-              Which-Key menu.
+              A fast, zero-modal terminal IDE for code, Git, and AI coding agents — built in pure Go
+              (<code>CGO_ENABLED=0</code>) with instant startup, multi-server LSP, Magit-style Git,
+              embedded PTY/VT terminals, and a live <code>Ctrl+K</code> Which-Key menu.
             </p>
           </div>
 
@@ -832,39 +832,40 @@
                   Dark / Light Themes
                 </button>
                 <button type="button" class="project-media-btn" data-mango-media="images/mango-demo.gif">
-                  ▶ Watch Interactive Demo
+                  ▶ Watch v0.5.0 Demo
                 </button>
               </div>
             </div>
 
             <div class="project-body">
               <div class="project-kicker">
-                <span class="practice-badge badge-yellow">v0.3.0 · Pure Go</span>
-                <span class="project-stats">~22 MB RAM · 11 MB binary · Linux / macOS / Windows</span>
+                <span class="practice-badge badge-yellow">v0.5.0 · Pure Go</span>
+                <span class="project-stats">~22 MB RAM · Static binary · Linux / macOS / Windows / Termux</span>
               </div>
 
               <h3>IDE ergonomics without Electron's memory tax</h3>
               <p class="project-lead">
                 Applies React/Elm unidirectional state architecture (Bubble Tea v2) to build a
-                keyboard-first terminal editor with familiar shortcuts (<code>Ctrl+S/Z/Y/C/X/V</code>)
-                and zero modal-editor friction.
+                keyboard-first 3-tab terminal workspace (<strong>Editor · Git · Agents</strong>) with
+                familiar shortcuts (<code>Ctrl+S/Z/Y/C/X/V</code>) and full mouse support.
               </p>
 
               <ul class="impact-list">
                 <li data-lens-tags="fullstack ai">
-                  <strong>Jump Mode (<code>Ctrl+K j</code>):</strong> 2-letter home-row labels on
-                  every visible word — append <code>j</code> to jump or <code>s</code> to select
-                  inclusively through the end of the target word with live preview.
+                  <strong>Embedded PTY/VT Agents (<code>Alt+3</code>) &amp; ARKAW Mode:</strong>
+                  pure-Go terminals with auto-detected AI agent presets (Claude Code, Codex, OpenCode,
+                  Antigravity, Aider, Shell), live waiting-for-input alerts, <code>Ctrl+K Tab</code>
+                  session switcher, and native OS wake-locks while agents run.
                 </li>
                 <li data-lens-tags="fullstack sdet">
-                  <strong>Multi-Server LSP Client:</strong> completion with snippets, hover,
-                  go-to-definition, find references, rename, code actions, document formatting, and
-                  Spacemacs-style diagnostics navigation.
+                  <strong>Magit-Inspired Git Workspace (<code>Alt+2</code>):</strong> collapsible
+                  sections, inline diffs, file/hunk/line staging, commits, branches, gutter diff
+                  signs, split panes, and in-app project switching (<code>Ctrl+K P</code>).
                 </li>
                 <li data-lens-tags="fullstack sdet">
-                  <strong>Safety &amp; Polish:</strong> crash-safe atomic saves, external disk-change
-                  detection, split panes, fuzzy Quick Open, project search, and custom Dark/Light
-                  themes.
+                  <strong>Multi-Server LSP &amp; Jump Mode (<code>Ctrl+K j</code>):</strong>
+                  completion with snippets, hover, go-to-definition, references, rename, formatting,
+                  2-letter word jump/select, crash-safe atomic saves, and Dark/Light themes.
                 </li>
               </ul>
 
@@ -872,8 +873,8 @@
                 <span data-lens-tags="fullstack">Go (Golang)</span>
                 <span data-lens-tags="fullstack">Bubble Tea v2</span>
                 <span data-lens-tags="fullstack sdet">LSP (JSON-RPC)</span>
+                <span data-lens-tags="ai fullstack">Embedded PTY/VT</span>
                 <span data-lens-tags="fullstack sdet">CGO_ENABLED=0</span>
-                <span data-lens-tags="fullstack">Cross-Platform CLI</span>
                 <span data-lens-tags="ai">Agentic Workflow</span>
               </div>
 
@@ -888,11 +889,11 @@
                 </a>
                 <a
                   class="btn btn-secondary"
-                  href="https://github.com/MarkVarga/mango-editor/releases/tag/v0.3.0"
+                  href="https://github.com/MarkVarga/mango-editor/releases/tag/v0.5.0"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Download v0.3.0
+                  Download v0.5.0
                 </a>
               </div>
             </div>
